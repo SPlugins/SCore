@@ -4,6 +4,7 @@ import com.ssomar.score.SCore;
 import com.ssomar.score.commands.runnable.SCommandToExec;
 import com.ssomar.score.commands.runnable.mixed_player_entity.MixedCommand;
 import com.ssomar.score.events.PlayerCustomLaunchEntityEvent;
+import com.ssomar.score.utils.EntityBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -44,12 +45,8 @@ public class LaunchEntity extends MixedCommand {
                 EntityType entityType = EntityType.valueOf(entityName.toUpperCase());
                 entity = receiver.getWorld().spawnEntity(loc, entityType);
             } catch (Exception ignored) {
-                try{
-                    //SsomarDev.testMsg("PASSE 2 LAUNCHENTITY: ", true);
-                    entity = Bukkit.getEntityFactory().createEntitySnapshot(entityName).createEntity(loc);
-                }catch (Exception ignored2){
-                    entity = receiver.getWorld().spawnEntity(loc, EntityType.PIG);
-                }
+                // SNBT definition (iron_golem{NoAI:1b}) ; null + warning if it cannot be built
+                entity = EntityBuilder.spawnFromSnapshot(entityName, loc);
             }
         }
         if (entity == null) return;

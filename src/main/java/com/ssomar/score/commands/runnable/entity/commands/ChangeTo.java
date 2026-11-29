@@ -30,8 +30,11 @@ public class ChangeTo extends EntityCommand {
         /* EXCEPTION */
         Location loc = entity.getLocation();
         Vector velocity = entity.getVelocity();
-        entity.remove();
+        if (entityBuilder == null) return;
         Entity newEntity = entityBuilder.buildEntity(loc);
+        // Entity that cannot be built (warning logged) : keep the original one
+        if (newEntity == null) return;
+        entity.remove();
         newEntity.setVelocity(velocity);
         aInfo.setEntityUUID(newEntity.getUniqueId());
     }
