@@ -56,7 +56,7 @@ public class SpawnEntityOnCursor extends PlayerCommand {
                 }
 
                 Entity e = entityBuilder.buildEntity(loc);
-                if (toSpawnEntityType != null && toSpawnEntityType.equals(EntityType.FIREBALL))
+                if (e != null && toSpawnEntityType != null && toSpawnEntityType.equals(EntityType.FIREBALL))
                     e.setVelocity(new Vector(0, 0, 0));
             }
         }
