@@ -63,6 +63,44 @@ public final class HubData {
         save();
     }
 
+    public static int countUnseenNews(Player p, HubCatalog cat) {
+        Set<String> seen = seen(p);
+        int n = 0;
+        for (HubCatalog.News x : cat.news) if (!seen.contains(x.id)) n++;
+        for (HubCatalog.News x : cat.promotions) if (!seen.contains(x.id)) n++;
+        return n;
+    }
+
+    /* welcome of the admins (HubWelcome) */
+
+    public static boolean hasOpened(Player p) {
+        return data().getBoolean("opened." + p.getUniqueId(), false);
+    }
+
+    public static synchronized void markOpened(Player p) {
+        if (hasOpened(p)) return;
+        data().set("opened." + p.getUniqueId(), true);
+        save();
+    }
+
+    public static boolean isWelcomeHidden(Player p) {
+        return data().getBoolean("welcomeHidden." + p.getUniqueId(), false);
+    }
+
+    public static synchronized void setWelcomeHidden(Player p, boolean hidden) {
+        data().set("welcomeHidden." + p.getUniqueId(), hidden ? true : null);
+        save();
+    }
+
+    public static long lastWelcome(Player p) {
+        return data().getLong("welcomeShown." + p.getUniqueId(), 0L);
+    }
+
+    public static synchronized void setLastWelcome(Player p) {
+        data().set("welcomeShown." + p.getUniqueId(), System.currentTimeMillis());
+        save();
+    }
+
     /** true once, after the configured number of days of use, for the first admin who joins */
     public static synchronized boolean takeReviewReminder(int days) {
         YamlConfiguration d = data();

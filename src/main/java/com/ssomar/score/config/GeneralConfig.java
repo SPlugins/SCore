@@ -29,6 +29,7 @@ public class GeneralConfig extends Config {
     private boolean hubRemoteCatalog;
     private String hubCatalogUrl;
     private boolean hubJoinNotification;
+    private boolean hubJoinWelcome;
     private boolean hubReviewReminder;
     private int hubReviewReminderDays;
     private boolean hubPauseMenuButton;
@@ -144,6 +145,7 @@ public class GeneralConfig extends Config {
         hubRemoteCatalog = config.getBoolean("hub.remote-catalog", true);
         hubCatalogUrl = config.getString("hub.catalog-url", "https://splugins.net/api/public/catalog");
         hubJoinNotification = config.getBoolean("hub.join-notification", false);
+        hubJoinWelcome = config.getBoolean("hub.join-welcome", true);
         hubReviewReminder = config.getBoolean("hub.review-reminder", false);
         hubReviewReminderDays = Math.max(1, config.getInt("hub.review-reminder-days", 14));
         hubPauseMenuButton = config.getBoolean("hub.pause-menu-button", false);

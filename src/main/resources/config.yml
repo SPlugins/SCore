@@ -69,6 +69,10 @@ hub:
   remote-catalog: true
   # Show a clickable line to the players with score.hub when they join
   join-notification: false
+  # 5 s after an admin (score.hub) joins: a chime, a boss bar and a chat card presenting the Hub with the state of the
+  # server. Once a day at most, only until the admin opens the Hub, then only when there are errors, updates or news.
+  # Each admin can hide it from the message ("Hide", /score hub welcome off)
+  join-welcome: true
   # Remind the players with score.hub to leave a review after some days
   review-reminder: false
   review-reminder-days: 14
