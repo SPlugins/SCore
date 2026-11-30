@@ -1,5 +1,6 @@
 package com.ssomar.score.features.custom.nbttags;
 
+import com.ssomar.score.splugin.SPlugins;
 import com.ssomar.executableitems.ExecutableItems;
 import com.ssomar.score.SCore;
 import com.ssomar.score.SsomarDev;
@@ -379,7 +380,7 @@ public class NBTTags extends FeatureAbstract<Optional<List<String>>, NBTTags> im
         reset();
         List<NBTTag> saveOthers = new ArrayList<>(tags);
         List<String> values = StringConverter.decoloredString((List<String>) manager.currentWriting.get(editor));
-        load(ExecutableItems.plugin, values, isRequirePremium());
+        load(SPlugins.of(ExecutableItems.plugin), values, isRequirePremium());
         tags.addAll(saveOthers);
         manager.requestWriting.remove(editor);
         manager.activeTextEditor.remove(editor);
