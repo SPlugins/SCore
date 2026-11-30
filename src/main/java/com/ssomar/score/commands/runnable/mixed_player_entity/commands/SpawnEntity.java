@@ -94,7 +94,7 @@ public class SpawnEntity extends MixedCommand {
             }
 
             Entity e = entityBuilder.buildEntity(receiverLoc);
-            if (toSpawnEntityType != null && toSpawnEntityType.equals(EntityType.FIREBALL))
+            if (e != null && toSpawnEntityType != null && toSpawnEntityType.equals(EntityType.FIREBALL))
                 e.setVelocity(new Vector(0, 0, 0));
         }
     }

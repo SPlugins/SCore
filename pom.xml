@@ -31,6 +31,16 @@
                 </includes>
             </resource>
             <resource>
+                <targetPath>hub</targetPath>
+                <filtering>false</filtering>
+                <directory>${basedir}/src/main/resources/hub/</directory>
+            </resource>
+            <resource>
+                <targetPath>screens-pack</targetPath>
+                <filtering>false</filtering>
+                <directory>${basedir}/src/main/resources/screens-pack/</directory>
+            </resource>
+            <resource>
                 <targetPath>com/ssomar/score/configs/locale</targetPath>
                 <filtering>true</filtering>
                 <directory>${basedir}/src/main/resources/locale/</directory>
@@ -446,6 +456,11 @@
             <id>inject repo</id>
             <url>https://maven.andante.dev/releases/</url>
         </repository>
+        <repository>
+            <id>nightexpress-releases</id>
+            <url>https://repo.nightexpressdev.com/releases</url>
+        </repository>
+
     </repositories>
 
     <dependencies>
@@ -549,7 +564,7 @@
         <dependency>
             <groupId>com.ssomar.sevents</groupId>
             <artifactId>SEvents</artifactId>
-            <version>1.26.11.2</version>
+            <version>1.26.11.10</version>
             <scope>compile</scope>
         </dependency>
 
@@ -746,7 +761,7 @@
         <dependency>
             <groupId>com.github.angeschossen</groupId>
             <artifactId>LandsAPI</artifactId>
-            <version>6.37.0</version>
+            <version>7.25.4</version>
             <scope>provided</scope>
         </dependency>
 
@@ -1079,6 +1094,13 @@
             <artifactId>guava</artifactId>
             <version>33.7.2-jre</version>
             <!-- provided: the server ships Guava; compile would shade 3 MB of com.google.common into SCore.jar -->
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>su.nightexpress.excellentshop</groupId>
+            <artifactId>Core</artifactId>
+            <version>5.1.3</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
