@@ -1,5 +1,6 @@
 package com.ssomar.score.features.custom.headfeatures;
 
+import com.ssomar.score.SCore;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -16,8 +17,18 @@ import java.util.UUID;
 public class HeadBuilder118 {
 
     private static final UUID RANDOM_UUID = UUID.fromString("b33183ad-e9c0-4d48-8eea-f8c9358d3568"); // We reuse the same "random" UUID all the time
+    /*
+     * From 1.21.9 the head of an item whose profile has this id showed "always the same other head" whatever the headValue
+     * (free-support 1576498772282703944, 26.3): the profile carried the right textures, but a client of 1.21.9+ does not
+     * use unsigned textures for a profile with a real id. /give player_head[profile={properties:[...]}] has no id (the nil
+     * UUID once read) and shows the right head: the same profile is built here from 1.21.9. Before 1.21.9 the id is kept,
+     * so the heads already given keep stacking with the new ones.
+     */
+    private static final UUID NIL_UUID = new UUID(0L, 0L);
+
     private static PlayerProfile getProfile(String url) {
-        PlayerProfile profile = Bukkit.createPlayerProfile(RANDOM_UUID); // Get a new player profile
+        UUID id = SCore.is1v21v9() || SCore.is1v21v10() || SCore.is1v21v11Plus() ? NIL_UUID : RANDOM_UUID;
+        PlayerProfile profile = Bukkit.createPlayerProfile(id); // Get a new player profile
         PlayerTextures textures = profile.getTextures();
         URL urlObject;
         try {
