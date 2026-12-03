@@ -27,6 +27,20 @@ import java.util.concurrent.ThreadLocalRandom;
 /* SMELT */
 public class Smelt extends BlockCommand {
 
+    /*
+     * Materials whose name changed between versions, resolved once instead of on every smelted block
+     * (on 1.12, FixedMaterial throws and catches an exception for each name that doesn't exist).
+     * No version check here: SCore may not have detected the server version yet when this class loads.
+     */
+    /** NETHER_BRICK_ITEM on 1.12 and lower (NETHER_BRICK is the block there), NETHER_BRICK on 1.13+ */
+    private static final Material NETHER_BRICK_ITEM_MAT = FixedMaterial.getMaterial(Arrays.asList("NETHER_BRICK_ITEM", "NETHER_BRICK"));
+    private static final Material TERRACOTTA_MAT = FixedMaterial.getMaterial(Arrays.asList("TERRACOTTA", "HARD_CLAY"));
+    private static final Material SNOWBALL_MAT = FixedMaterial.getMaterial(Arrays.asList("SNOWBALL", "SNOW_BALL"));
+    /** Only used on 1.12 and lower */
+    private static final Material INK_SACK_MAT = FixedMaterial.getMaterial(Arrays.asList("INK_SAC", "INK_SACK"));
+    /** Only used on 1.13 */
+    private static final Material CACTUS_GREEN_MAT = FixedMaterial.getMaterial(Arrays.asList("CACTUS_GREEN"));
+
     @Override
     public void run(Player p, @NotNull Block block, SCommandToExec sCommandToExec) {
         List<String> args = sCommandToExec.getOtherArgs();
@@ -180,12 +194,36 @@ public class Smelt extends BlockCommand {
             case JUNGLE_LOG:
             case OAK_LOG:
             case SPRUCE_LOG:
+            case MANGROVE_LOG:
+            case CHERRY_LOG:
+            case PALE_OAK_LOG:
+            case STRIPPED_ACACIA_LOG:
+            case STRIPPED_BIRCH_LOG:
+            case STRIPPED_DARK_OAK_LOG:
+            case STRIPPED_JUNGLE_LOG:
+            case STRIPPED_OAK_LOG:
+            case STRIPPED_SPRUCE_LOG:
+            case STRIPPED_MANGROVE_LOG:
+            case STRIPPED_CHERRY_LOG:
+            case STRIPPED_PALE_OAK_LOG:
             case ACACIA_WOOD:
             case BIRCH_WOOD:
             case DARK_OAK_WOOD:
             case JUNGLE_WOOD:
             case OAK_WOOD:
             case SPRUCE_WOOD:
+            case MANGROVE_WOOD:
+            case CHERRY_WOOD:
+            case PALE_OAK_WOOD:
+            case STRIPPED_ACACIA_WOOD:
+            case STRIPPED_BIRCH_WOOD:
+            case STRIPPED_DARK_OAK_WOOD:
+            case STRIPPED_JUNGLE_WOOD:
+            case STRIPPED_OAK_WOOD:
+            case STRIPPED_SPRUCE_WOOD:
+            case STRIPPED_MANGROVE_WOOD:
+            case STRIPPED_CHERRY_WOOD:
+            case STRIPPED_PALE_OAK_WOOD:
                 result = new ItemStack(Material.CHARCOAL);
                 break;
             case COAL_ORE:
@@ -193,7 +231,7 @@ public class Smelt extends BlockCommand {
                 result = new ItemStack(Material.COAL);
                 break;
             case NETHERRACK:
-                result = new ItemStack(SCore.is1v12Less() ? FixedMaterial.getMaterial(Arrays.asList("NETHER_BRICK_ITEM")) : Material.NETHER_BRICK);
+                result = new ItemStack(NETHER_BRICK_ITEM_MAT);
                 break;
             case SAND:
             case RED_SAND:
@@ -203,7 +241,7 @@ public class Smelt extends BlockCommand {
                 result = new ItemStack(Material.STONE);
                 break;
             case CLAY:
-                result = new ItemStack(FixedMaterial.getMaterial(Arrays.asList("TERRACOTTA", "HARD_CLAY")));
+                result = new ItemStack(TERRACOTTA_MAT);
                 break;
             case GOLD_ORE:
             case RAW_GOLD:
@@ -236,7 +274,7 @@ public class Smelt extends BlockCommand {
                 result = new ItemStack(Material.FLINT);
                 break;
             case SNOW_BLOCK:
-                result = new ItemStack(FixedMaterial.getMaterial(Arrays.asList("SNOWBALL", "SNOW_BALL")));
+                result = new ItemStack(SNOWBALL_MAT);
                 break;
             case WARPED_STEM:
             case STRIPPED_WARPED_STEM:
@@ -292,9 +330,9 @@ public class Smelt extends BlockCommand {
      */
     private static ItemStack getGreenDyeItemStack() {
         if (SCore.is1v12Less()) {
-            return new ItemStack(FixedMaterial.getMaterial(Arrays.asList("INK_SAC", "INK_SACK")), 1, (short) 2);
+            return new ItemStack(INK_SACK_MAT, 1, (short) 2);
         } else if (SCore.is1v13()) {
-            return new ItemStack(FixedMaterial.getMaterial(Arrays.asList("CACTUS_GREEN")));
+            return new ItemStack(CACTUS_GREEN_MAT);
         } else {
             return new ItemStack(Material.GREEN_DYE);
         }

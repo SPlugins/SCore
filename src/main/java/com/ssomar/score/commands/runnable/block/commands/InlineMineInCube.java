@@ -5,21 +5,22 @@ import com.ssomar.score.commands.runnable.ActionInfo;
 import com.ssomar.score.commands.runnable.CommandSetting;
 import com.ssomar.score.commands.runnable.SCommandToExec;
 import com.ssomar.score.commands.runnable.block.BlockCommand;
-import com.ssomar.score.commands.runnable.block.commands.inline_mineincube.BoundingBox;
-import com.ssomar.score.commands.runnable.block.commands.inline_mineincube.RayTraceResult;
 import com.ssomar.score.events.BlockBreakEventExtension;
 import com.ssomar.score.features.custom.detailedblocks.DetailedBlocks;
 import com.ssomar.score.usedapi.AuraSkillsSmeltTracker;
 import com.ssomar.score.utils.placeholders.StringPlaceholder;
 import com.ssomar.score.utils.safebreak.SafeBreak;
 import org.bukkit.ChatColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -28,6 +29,9 @@ import static org.bukkit.block.BlockFace.*;
 
 /* MINEINCUBE {radius} {ActiveDrop true or false} */
 public class InlineMineInCube extends BlockCommand {
+
+    /** How far from the player's eyes INLINE_MINEINCUBE looks for the mined block */
+    private static final double RAY_TRACE_DISTANCE = 10.0D;
 
     public InlineMineInCube() {
         CommandSetting radius = new CommandSetting("radius", 0, Integer.class, 1, true);
@@ -149,13 +153,12 @@ public class InlineMineInCube extends BlockCommand {
                     /* The direction is raytraced from the player's eyes: without a player (block
                      * activator) there is nothing to aim from. */
                     if (p == null) return;
-                    BoundingBox bb = new BoundingBox(block.getX(), block.getY(), block.getZ(), block.getX()+1, block.getY()+1, block.getZ()+1);
-                    RayTraceResult rayTraceResult = bb.rayTrace(p.getEyeLocation().toVector(), p.getEyeLocation().getDirection(), 10);
-                    //SsomarDev.testMsg("rayTraceResult: " + rayTraceResult.getHitBlockFace(), true);
+                    BlockFace hitFace = getHitBlockFace(block, p.getEyeLocation());
+                    //SsomarDev.testMsg("hitFace: " + hitFace, true);
 
                     BlockFace face = null;
                     if(directionWritten == null){
-                        if(rayTraceResult != null &&  rayTraceResult.getHitBlockFace() != null)  face = rayTraceResult.getHitBlockFace().getOppositeFace();
+                        if (hitFace != null) face = hitFace.getOppositeFace();
                         else face = getPlayerFacing(p).getOppositeFace();
                     }else{
                         face = directionWritten;
@@ -285,6 +288,48 @@ public class InlineMineInCube extends BlockCommand {
             return BlockFace.NORTH;
         }
         return BlockFace.EAST;
+    }
+
+    /**
+     * Returns the face of the block's 1x1x1 box that the ray from the player's eyes hits,
+     * or null if it misses within RAY_TRACE_DISTANCE. If the eyes are inside the box, returns
+     * the face the ray exits through. Replaces BoundingBox#rayTrace, which doesn't exist before 1.13.
+     */
+    @Nullable
+    private static BlockFace getHitBlockFace(Block block, Location eye) {
+        Vector direction = eye.getDirection(); // already unit length
+        double[] origin = {eye.getX(), eye.getY(), eye.getZ()};
+        // "+ 0.0D" turns -0.0 into +0.0, so 1 / 0.0 gives +Infinity, not -Infinity
+        double[] dir = {direction.getX() + 0.0D, direction.getY() + 0.0D, direction.getZ() + 0.0D};
+        double[] min = {block.getX(), block.getY(), block.getZ()};
+        // For each axis: {face at the min side, face at the max side}
+        BlockFace[][] faces = {{BlockFace.WEST, BlockFace.EAST}, {BlockFace.DOWN, BlockFace.UP}, {BlockFace.NORTH, BlockFace.SOUTH}};
+
+        double tEnter = Double.NEGATIVE_INFINITY;
+        double tExit = Double.POSITIVE_INFINITY;
+        BlockFace enterFace = null;
+        BlockFace exitFace = null;
+
+        for (int axis = 0; axis < 3; axis++) {
+            boolean positive = dir[axis] >= 0.0D;
+            double div = 1.0D / dir[axis];
+            double tNear = ((positive ? min[axis] : min[axis] + 1) - origin[axis]) * div;
+            double tFar = ((positive ? min[axis] + 1 : min[axis]) - origin[axis]) * div;
+
+            if (tEnter > tFar || tExit < tNear) return null; // the ray misses the box
+            if (tNear > tEnter) {
+                tEnter = tNear;
+                enterFace = faces[axis][positive ? 0 : 1];
+            }
+            if (tFar < tExit) {
+                tExit = tFar;
+                exitFace = faces[axis][positive ? 1 : 0];
+            }
+        }
+
+        if (tExit < 0.0D) return null;                  // the box is behind the player
+        if (tEnter > RAY_TRACE_DISTANCE) return null;   // the box is too far away
+        return tEnter < 0.0D ? exitFace : enterFace;    // eyes inside the box: exit face
     }
 
     @Override
