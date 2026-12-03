@@ -2,7 +2,7 @@ package com.ssomar.score.commands.runnable.block.commands.inline_mineincube;
 
 import com.google.common.base.Preconditions;
 import org.bukkit.block.BlockFace;
-import org.bukkit.util.NumberConversions;
+import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -46,12 +46,12 @@ public class BoundingBox implements Cloneable {
      */
     @NotNull
     public BoundingBox resize(double x1, double y1, double z1, double x2, double y2, double z2) {
-        NumberConversions.checkFinite(x1, "x1 not finite");
-        NumberConversions.checkFinite(y1, "y1 not finite");
-        NumberConversions.checkFinite(z1, "z1 not finite");
-        NumberConversions.checkFinite(x2, "x2 not finite");
-        NumberConversions.checkFinite(y2, "y2 not finite");
-        NumberConversions.checkFinite(z2, "z2 not finite");
+        checkFinite(x1, "x1 not finite");
+        checkFinite(y1, "y1 not finite");
+        checkFinite(z1, "z1 not finite");
+        checkFinite(x2, "x2 not finite");
+        checkFinite(y2, "y2 not finite");
+        checkFinite(z2, "z2 not finite");
 
         this.minX = Math.min(x1, x2);
         this.minY = Math.min(y1, y2);
@@ -69,9 +69,9 @@ public class BoundingBox implements Cloneable {
         Vector direction = new Vector(directionArg.getX(), directionArg.getY(), directionArg.getZ());
 
         Preconditions.checkArgument(start != null, "Start is null!");
-        start.checkFinite();
+        checkFinite(start);
         Preconditions.checkArgument(direction != null, "Direction is null!");
-        direction.checkFinite();
+        checkFinite(direction);
         Preconditions.checkArgument(direction.lengthSquared() > 0, "Direction's magnitude is 0!");
         if (maxDistance < 0.0D) return null;
 
@@ -81,7 +81,7 @@ public class BoundingBox implements Cloneable {
         double startZ = start.getZ();
 
         // ray direction:
-        Vector dir = direction.clone().normalizeZeros().normalize();
+        Vector dir = normalizeZeros(direction.clone()).normalize();
         double dirX = dir.getX();
         double dirY = dir.getY();
         double dirZ = dir.getZ();
@@ -174,19 +174,36 @@ public class BoundingBox implements Cloneable {
             return null;
         }
 
-        // find the closest intersection:
-        double t;
-        BlockFace hitBlockFace;
-        if (tMin < 0.0D) {
-            t = tMax;
-            hitBlockFace = hitBlockFaceMax;
-        } else {
-            t = tMin;
-            hitBlockFace = hitBlockFaceMin;
+        // the closest intersection's face (the exit face if the start is inside the box):
+        BlockFace hitBlockFace = (tMin < 0.0D) ? hitBlockFaceMax : hitBlockFaceMin;
+        return new RayTraceResult(hitBlockFace);
+    }
+
+    /*
+     * Local copies of Vector#normalizeZeros(), Vector#checkFinite() and NumberConversions#checkFinite(),
+     * which don't exist in older Bukkit APIs (calling them there throws NoSuchMethodError).
+     */
+
+    /** Converts each -0.0 component of the vector to 0.0, in place. */
+    @NotNull
+    private static Vector normalizeZeros(@NotNull Vector vector) {
+        // -0.0D == 0.0D is true, so this also matches negative zero
+        if (vector.getX() == -0.0D) vector.setX(0.0D);
+        if (vector.getY() == -0.0D) vector.setY(0.0D);
+        if (vector.getZ() == -0.0D) vector.setZ(0.0D);
+        return vector;
+    }
+
+    private static void checkFinite(@NotNull Vector vector) {
+        checkFinite(vector.getX(), "x not finite");
+        checkFinite(vector.getY(), "y not finite");
+        checkFinite(vector.getZ(), "z not finite");
+    }
+
+    private static void checkFinite(double d, @NotNull String message) {
+        if (Double.isNaN(d) || Double.isInfinite(d)) {
+            throw new IllegalArgumentException(message);
         }
-        // reusing the newly created direction vector for the hit position:
-        Vector hitPosition = dir.multiply(t).add(start);
-        return new RayTraceResult(hitPosition, hitBlockFace);
     }
 
     @Override

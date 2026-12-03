@@ -218,7 +218,7 @@ public class InlineMineInCube extends BlockCommand {
                                                 if (smelt && smeltItem != null) {
                                                     AuraSkillsSmeltTracker.recordSmelt(pUUID, toBreak);
                                                     boolean safeBreakStatus = SafeBreak.breakBlockWithEvent(toBreak, pUUID, aInfo.getSlot(), false, createBBEvent, true, BlockBreakEventExtension.BreakCause.INLINE_MINEINCUBE);
-                                                    if (safeBreakStatus) dropItemWithFortune(toBreak, p, smeltItem.getType());
+                                                    if (safeBreakStatus) dropItemWithFortune(toBreak, p, smeltItem);
                                                 } else {
                                                     SafeBreak.breakBlockWithEvent(toBreak, pUUID, aInfo.getSlot(), drop, createBBEvent, true, BlockBreakEventExtension.BreakCause.INLINE_MINEINCUBE);
                                                 }
