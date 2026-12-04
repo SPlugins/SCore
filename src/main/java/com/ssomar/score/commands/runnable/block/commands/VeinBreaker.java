@@ -112,7 +112,7 @@ public class VeinBreaker extends BlockCommand {
                     if (smelt && smeltItem != null) {
                         AuraSkillsSmeltTracker.recordSmelt(pUUID, b);
                         boolean safeBreakStatus = SafeBreak.breakBlockWithEvent(b, pUUID, aInfo.getSlot(), false, createBBEvent, true, BlockBreakEventExtension.BreakCause.MINE_IN_CUBE);
-                        if (safeBreakStatus) dropItemWithFortune(b, p, smeltItem.getType());
+                        if (safeBreakStatus) dropItemWithFortune(b, p, smeltItem);
                     } else {
                         SafeBreak.breakBlockWithEvent(b, pUUID, aInfo.getSlot(), true, createBBEvent, true, BlockBreakEventExtension.BreakCause.MINE_IN_CUBE);
                     }
