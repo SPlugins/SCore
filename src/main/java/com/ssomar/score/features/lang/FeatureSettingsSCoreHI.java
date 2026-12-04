@@ -619,7 +619,7 @@ public enum FeatureSettingsSCoreHI implements FeatureSettingsInterface {
     interactionRange("interactionRange", "इंटरैक्शन सीमा", new String[]{"&7&oइंटरैक्शन की सीमा"}, GUI.CLOCK),
     enabled("enabled", "सक्रिय", new String[]{"&7&oअगर इवेंट सक्रिय है"}, null),
     editorIcon("editorIcon", "आइकन संपादक", new String[]{}, Material.LEVER),
-    disabledWorlds("disabledWorlds", "अक्षम/ब्लैकलिस्ट दुनिया", new String[]{"&7&oअक्षम/ब्लैकलिस्ट दुनिया", "", "&7&oव्हाइटलिस्ट के लिए, दुनिया के नाम की", "&7&oशुरुआत में \"!\" जोड़ें"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
+    disabledWorlds("disabledWorlds", "अक्षम दुनिया", new String[]{"&7&oअक्षम दुनिया"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
     displayFeatures("displayFeatures", "प्रदर्शन विशेषताएँ", new String[]{"&7&oप्रदर्शन की विशेषताएँ"}, Material.ITEM_FRAME),
     blockLight("blockLight", "ब्लॉक लाइट", new String[]{""}, FixedMaterial.getMaterial(Arrays.asList("LIGHT"))),
     skyLight("skyLight", "आकाश प्रकाश", new String[]{""}, FixedMaterial.getMaterial(Arrays.asList("LIGHT"))),

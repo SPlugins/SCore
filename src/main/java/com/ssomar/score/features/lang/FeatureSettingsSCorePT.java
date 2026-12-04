@@ -620,7 +620,7 @@ public enum FeatureSettingsSCorePT implements FeatureSettingsInterface {
     interactionRange("interactionRange", "Alcance de Interação", new String[]{"&7&oO alcance de interação"}, GUI.CLOCK),
     enabled("enabled", "Ativado", new String[]{"&7&oSe o evento está ativado"}, null),
     editorIcon("editorIcon", "Ícone do Editor", new String[]{}, Material.LEVER),
-    disabledWorlds("disabledWorlds", "Mundos Desativados/Na Lista Negra", new String[]{"&7&oMundos desativados/na lista negra", "", "&7&oPara lista branca, adicione \"!\" no", "&7&oinício do nome do mundo"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
+    disabledWorlds("disabledWorlds", "Mundos Desativados", new String[]{"&7&oMundos desativados"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
     displayFeatures("displayFeatures", "Funcionalidades de Exibição", new String[]{"&7&oFuncionalidades de exibição"}, Material.ITEM_FRAME),
     blockLight("blockLight", "Luz do Bloco", new String[]{""}, FixedMaterial.getMaterial(Arrays.asList("LIGHT"))),
     skyLight("skyLight", "Luz do Céu", new String[]{""}, FixedMaterial.getMaterial(Arrays.asList("LIGHT"))),

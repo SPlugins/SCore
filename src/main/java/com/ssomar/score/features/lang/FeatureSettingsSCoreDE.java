@@ -250,7 +250,7 @@ public enum FeatureSettingsSCoreDE implements FeatureSettingsInterface {
     disableSound("disableSound", "Disable Sound", new String[]{"&7&oSound when the block attack is disabled"}, Material.NOTE_BLOCK),
     disableEnchantGlide("disableEnchantGlide", "Verzauberungs-Gleiteffekt deaktivieren", new String[]{"&7&oDeaktiviert den Verzauberungs-Gleiteffekt"}, Material.BEACON),
     disableStack("disableStack", "Stapeln deaktivieren", new String[]{"&7&oGegenstands-Stapeln deaktivieren?"}, null),
-    disabledWorlds("disabledWorlds", "Deaktivierte/Gesperrte Welten", new String[]{"&7&oDeaktivierte/Gesperrte Welten", "", "&7&oFür eine Whitelist \"!\" an den", "&7&oAnfang des Weltnamens setzen"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
+    disabledWorlds("disabledWorlds", "Deaktivierte Welten", new String[]{"&7&oDeaktivierte Welten"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
     dispensable("dispensable", "Dispensierbar", new String[]{"&7&oDer Gegenstand kann dispensiert werden"}, null),
     displayCommands("displayCommands", "Anzeige-Befehle", new String[]{"&7&oDie auszuführenden Anzeige-Befehle"}, FixedMaterial.getMaterial(Arrays.asList("COMMAND_BLOCK", "COMMAND"))),
     displayConditions("displayConditions", "Anzeige-Bedingungen", new String[]{"&7&oBedingungs-Anzeige in der Beschreibung"}, GUI.WRITABLE_BOOK),

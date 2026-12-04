@@ -664,7 +664,7 @@ public enum FeatureSettingsSCoreRU implements FeatureSettingsInterface {
     interactionRange("interactionRange", "Дальность Взаимодействия", new String[]{"&7&oДальность взаимодействия"}, GUI.CLOCK),
     enabled("enabled", "Включено", new String[]{"&7&oЕсли событие включено"}, null),
     editorIcon("editorIcon", "Иконка Редактора", new String[]{}, Material.LEVER),
-    disabledWorlds("disabledWorlds", "Отключенные/Запрещённые Миры", new String[]{"&7&oОтключенные/запрещённые миры", "", "&7&oДля белого списка добавьте \"!\"", "&7&oв начало названия мира"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
+    disabledWorlds("disabledWorlds", "Отключенные Миры", new String[]{"&7&oОтключенные миры"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
     displayFeatures("displayFeatures", "Настройки Отображения", new String[]{"&7&oНастройки отображения"}, Material.ITEM_FRAME),
     blockLight("blockLight", "Освещение Блока", new String[]{""}, FixedMaterial.getMaterial(Arrays.asList("LIGHT"))),
     skyLight("skyLight", "Освещение Неба", new String[]{""}, FixedMaterial.getMaterial(Arrays.asList("LIGHT"))),

@@ -194,7 +194,7 @@ public enum FeatureSettingsSCorePL implements FeatureSettingsInterface {
     directionalFeatures("directionalFeatures", "Funkcje kierunkowe", new String[]{"&7&oFunkcje dla", "&7&okierunkowych"}, Material.COMPASS),
     disableEnchantGlide("disableEnchantGlide", "Wyłącz błysk zaklęcia", new String[]{"&7&oWyłącz efekt błysku zaklęcia"}, Material.BEACON),
     disableStack("disableStack", "Wyłącz stackowanie", new String[]{"&7&oWyłączyć stackowanie przedmiotów?"}, null),
-    disabledWorlds("disabledWorlds", "Wyłączone/Zablokowane światy", new String[]{"&7&oWyłączone/Zablokowane światy", "", "&7&oAby utworzyć białą listę, dodaj \"!\"", "&7&ona początku nazwy świata"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
+    disabledWorlds("disabledWorlds", "Wyłączone światy", new String[]{"&7&oWyłączone światy"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
     dispensable("dispensable", "Możliwy do wydania", new String[]{"&7&oPrzedmiot może być wydany"}, null),
     displayCommands("displayCommands", "Komendy wyświetlania", new String[]{"&7&oKomendy wyświetlania do wykonania"}, FixedMaterial.getMaterial(Arrays.asList("COMMAND_BLOCK", "COMMAND"))),
     displayConditions("displayConditions", "Funkcje warunków wyświetlania", new String[]{"&7&oWyświetl warunki w opisie"}, GUI.WRITABLE_BOOK),

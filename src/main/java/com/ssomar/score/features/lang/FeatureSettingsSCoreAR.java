@@ -241,7 +241,7 @@ public enum FeatureSettingsSCoreAR implements FeatureSettingsInterface {
     disableEnchantGlide("disableEnchantGlide", "تعطيل_انزلاق_التعويذة", new String[]{"&7&oتعطيل_تأثير_انزلاق_التعويذة"}, Material.BEACON),
     disableSound("disableSound", "Disable Sound", new String[]{"&7&oSound when the block attack is disabled"}, Material.NOTE_BLOCK),
     disableStack("disableStack", "تعطيل_التكديس", new String[]{"&7&oتعطيل_تكديس_العناصر؟"}, null),
-    disabledWorlds("disabledWorlds", "العوالم_المعطلة/المحظورة", new String[]{"&7&oالعوالم المعطلة/المحظورة", "", "&7&oللقائمة البيضاء، أضف \"!\" في بداية", "&7&oاسم العالم"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
+    disabledWorlds("disabledWorlds", "العوالم_المعطلة", new String[]{"&7&oالعوالم_المعطلة"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
     dispensable("dispensable", "قابل_للتوزيع", new String[]{"&7&oيمكن_توزيع_العنصر"}, null),
     displayCommands("displayCommands", "أوامر_العرض", new String[]{"&7&oأوامر_العرض_للتنفيذ"}, FixedMaterial.getMaterial(Arrays.asList("COMMAND_BLOCK", "COMMAND"))),
     displayConditions("displayConditions", "ميزات_شروط_العرض", new String[]{"&7&oعرض_الشروط_في_الوصف"}, GUI.WRITABLE_BOOK),

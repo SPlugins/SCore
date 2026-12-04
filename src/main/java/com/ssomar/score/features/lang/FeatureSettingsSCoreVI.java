@@ -194,7 +194,7 @@ public enum FeatureSettingsSCoreVI implements FeatureSettingsInterface {
     directionalFeatures("directionalFeatures", "Tính Năng Hướng", new String[]{"&7&oTính năng cho", "&7&ohướng"}, Material.COMPASS),
     disableEnchantGlide("disableEnchantGlide", "Vô Hiệu Hóa Glide Phù Phép", new String[]{"&7&oVô hiệu hóa hiệu ứng glide của phù phép"}, Material.BEACON),
     disableStack("disableStack", "Vô Hiệu Hóa Stack", new String[]{"&7&oVô hiệu hóa việc stack vật phẩm?"}, null),
-    disabledWorlds("disabledWorlds", "Thế Giới Bị Vô Hiệu/Chặn", new String[]{"&7&oCác thế giới bị vô hiệu/chặn", "", "&7&oĐể tạo danh sách trắng, thêm \"!\"", "&7&ovào đầu tên thế giới"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
+    disabledWorlds("disabledWorlds", "Thế Giới Bị Vô Hiệu", new String[]{"&7&oCác thế giới bị vô hiệu"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
     dispensable("dispensable", "Có Thể Bắn Ra", new String[]{"&7&oVật phẩm có thể được bắn ra"}, null),
     displayCommands("displayCommands", "Lệnh Hiển Thị", new String[]{"&7&oCác lệnh hiển thị sẽ được thực thi"}, FixedMaterial.getMaterial(Arrays.asList("COMMAND_BLOCK", "COMMAND"))),
     displayConditions("displayConditions", "Tính Năng Điều Kiện Hiển Thị", new String[]{"&7&oHiển thị điều kiện trong lore"}, GUI.WRITABLE_BOOK),

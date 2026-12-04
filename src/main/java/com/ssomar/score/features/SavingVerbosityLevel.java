@@ -31,7 +31,7 @@ public enum SavingVerbosityLevel {
     SAVE_ONLY_WHEN_DIFFERENT_DEFAULT,
 
     /**
-     * Always writes the value, even when it is equal to the default (for example {@code ifBlockWorld: []} or
+     * Always writes the value, even when it is equal to the default (for example {@code disabledWorlds: []} or
      * {@code enabled: false}).
      * <p>
      * Use it for settings users should always see in their config. This is the level used when a feature is

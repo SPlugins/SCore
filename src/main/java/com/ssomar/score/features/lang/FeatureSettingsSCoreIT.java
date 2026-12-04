@@ -662,7 +662,7 @@ public enum FeatureSettingsSCoreIT implements FeatureSettingsInterface {
     interactionRange("interactionRange", "Raggio di Interazione", new String[]{"&7&oIl raggio di interazione"}, GUI.CLOCK),
     enabled("enabled", "Abilitato", new String[]{"&7&oSe l'evento è abilitato"}, null),
     editorIcon("editorIcon", "Icona Editor", new String[]{}, Material.LEVER),
-    disabledWorlds("disabledWorlds", "Mondi Disabilitati/In Blacklist", new String[]{"&7&oMondi disabilitati/in blacklist", "", "&7&oPer una whitelist, aggiungi \"!\"", "&7&oall'inizio del nome del mondo"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
+    disabledWorlds("disabledWorlds", "Mondi Disabilitati", new String[]{"&7&oMondi disabilitati"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
     displayFeatures("displayFeatures", "Funzionalità Display", new String[]{"&7&oFunzionalità display"}, Material.ITEM_FRAME),
     blockLight("blockLight", "Luce del Blocco", new String[]{""}, FixedMaterial.getMaterial(Arrays.asList("LIGHT"))),
     skyLight("skyLight", "Luce del Cielo", new String[]{""}, FixedMaterial.getMaterial(Arrays.asList("LIGHT"))),

@@ -241,7 +241,7 @@ public enum FeatureSettingsSCoreID implements FeatureSettingsInterface {
     disableEnchantGlide("disableEnchantGlide", "Nonaktifkan Efek Glide Enchant", new String[]{"&7&oNonaktifkan efek glide enchant"}, Material.BEACON),
     disableSound("disableSound", "Disable Sound", new String[]{"&7&oSound when the block attack is disabled"}, Material.NOTE_BLOCK),
     disableStack("disableStack", "Nonaktifkan Tumpukan", new String[]{"&7&oNonaktifkan penumpukan item?"}, null),
-    disabledWorlds("disabledWorlds", "Dunia yang Dinonaktifkan/Diblacklist", new String[]{"&7&oDunia yang dinonaktifkan/diblacklist", "", "&7&oUntuk whitelist, tambahkan \"!\" di", "&7&oawal nama dunia"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
+    disabledWorlds("disabledWorlds", "Dunia yang Dinonaktifkan", new String[]{"&7&oDunia yang dinonaktifkan"}, FixedMaterial.getMaterial(Arrays.asList("GRASS_BLOCK", "GRASS"))),
     dispensable("dispensable", "Dapat Didispenser", new String[]{"&7&oItem dapat didispenser"}, null),
     displayCommands("displayCommands", "Tampilkan Perintah", new String[]{"&7&oPerintah tampilan untuk dieksekusi"}, FixedMaterial.getMaterial(Arrays.asList("COMMAND_BLOCK", "COMMAND"))),
     displayConditions("displayConditions", "Fitur Kondisi Tampilan", new String[]{"&7&oTampilkan kondisi di lore"}, GUI.WRITABLE_BOOK),
