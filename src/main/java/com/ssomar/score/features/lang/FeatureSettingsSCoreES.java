@@ -339,6 +339,7 @@ public enum FeatureSettingsSCoreES implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "Si ubicación X del bloque", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "Si ubicación Y del bloque", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "Si ubicación Z del bloque", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "Si mundo del bloque", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "Si está bloqueando", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "Si puede romper bloque objetivo", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "Si contenedor contiene", new String[]{}, Material.ANVIL),

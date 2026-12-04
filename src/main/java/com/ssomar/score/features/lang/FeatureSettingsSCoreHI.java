@@ -150,6 +150,7 @@ public enum FeatureSettingsSCoreHI implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "यदि ब्लॉक स्थान X हो", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "यदि ब्लॉक स्थान Y हो", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "यदि ब्लॉक स्थान Z हो", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "यदि ब्लॉक की दुनिया हो", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "यदि ब्लॉक कर रहा हो", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "यदि लक्षित ब्लॉक को तोड़ सकता है", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "यदि कंटेनर में है", new String[]{}, Material.ANVIL),

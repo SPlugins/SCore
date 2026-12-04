@@ -261,6 +261,7 @@ public enum FeatureSettingsSCoreRU implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "Если Координата X Блока", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "Если Координата Y Блока", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "Если Координата Z Блока", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "Если Мир Блока", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "Если Блокирует", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "Если Может Сломать Целевой Блок", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "Если Контейнер Содержит", new String[]{}, Material.ANVIL),

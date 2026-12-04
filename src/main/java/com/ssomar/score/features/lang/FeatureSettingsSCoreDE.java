@@ -352,6 +352,7 @@ public enum FeatureSettingsSCoreDE implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "Wenn Block-Position X", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "Wenn Block-Position Y", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "Wenn Block-Position Z", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "Wenn Block-Welt", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "Wenn blockierend", new String[]{},  null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "Wenn Zielblock zerstörbar", new String[]{},  Material.ANVIL),
     ifContainerContains("ifContainerContains", "Wenn Behälter enthält", new String[]{}, Material.ANVIL),

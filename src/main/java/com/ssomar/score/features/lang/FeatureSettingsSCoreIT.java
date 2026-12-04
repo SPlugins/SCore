@@ -163,6 +163,7 @@ public enum FeatureSettingsSCoreIT implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "Se Posizione Blocco X", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "Se Posizione Blocco Y", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "Se Posizione Blocco Z", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "Se Mondo Blocco", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "Se Bloccando", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "Se Può Rompere il Blocco Bersaglio", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "Se Contenitore Contiene", new String[]{}, Material.ANVIL),

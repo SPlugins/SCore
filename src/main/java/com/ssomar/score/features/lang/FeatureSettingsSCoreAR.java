@@ -302,6 +302,7 @@ public enum FeatureSettingsSCoreAR implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "إذا_كان_موقع_الكتلة_X", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "إذا_كان_موقع_الكتلة_Y", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "إذا_كان_موقع_الكتلة_Z", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "إذا_كان_عالم_الكتلة", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "إذا_كان_يصد", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "إذا_كان_يمكن_كسر_الكتلة_المستهدفة", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "إذا_كانت_الحاوية_تحتوي", new String[]{}, Material.ANVIL),

@@ -159,6 +159,7 @@ public enum FeatureSettingsSCorePT implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "Se Posição X do Bloco", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "Se Posição Y do Bloco", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "Se Posição Z do Bloco", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "Se Mundo do Bloco", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "Se Bloqueando", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "Se Pode Quebrar o Bloco Alvo", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "Se Recipiente Contém", new String[]{}, Material.ANVIL),

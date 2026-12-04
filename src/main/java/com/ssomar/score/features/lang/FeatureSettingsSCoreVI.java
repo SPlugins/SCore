@@ -294,6 +294,7 @@ public enum FeatureSettingsSCoreVI implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "Nếu Vị Trí Khối X", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "Nếu Vị Trí Khối Y", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "Nếu Vị Trí Khối Z", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "Nếu Thế Giới Khối", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "Nếu Đang Chặn", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "Nếu Có Thể Phá Khối Đang Nhắm", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "Nếu Container Chứa", new String[]{}, Material.ANVIL),

@@ -343,6 +343,7 @@ public enum FeatureSettingsSCoreID implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "Jika Lokasi X Blok", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "Jika Lokasi Y Blok", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "Jika Lokasi Z Blok", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "Jika Dunia Blok", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "Jika Memblokir", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "Jika Dapat Menghancurkan Blok Target", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "Jika Wadah Berisi", new String[]{}, Material.ANVIL),

@@ -294,6 +294,7 @@ public enum FeatureSettingsSCorePL implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "Jeśli lokalizacja bloku X", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "Jeśli lokalizacja bloku Y", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "Jeśli lokalizacja bloku Z", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "Jeśli świat bloku", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "Jeśli blokuje", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "Jeśli może zniszczyć docelowy blok", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "Jeśli pojemnik zawiera", new String[]{}, Material.ANVIL),

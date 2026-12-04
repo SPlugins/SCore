@@ -251,6 +251,7 @@ public enum FeatureSettingsSCoreZH implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "若方块X坐标条件", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "若方块Y坐标条件", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "若方块Z坐标条件", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "若方块所在世界条件", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "若格挡中", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "若能破坏目标方块", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "若容器包含指定物品", new String[]{}, Material.ANVIL),

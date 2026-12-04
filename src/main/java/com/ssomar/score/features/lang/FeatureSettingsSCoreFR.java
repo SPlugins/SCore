@@ -173,6 +173,7 @@ public enum FeatureSettingsSCoreFR implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "Si position X du bloc", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "Si position Y du bloc", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "Si position Z du bloc", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "Si monde du bloc", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "Si en parade", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "Si peut casser le bloc ciblé", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "Si le conteneur contient", new String[]{}, Material.ANVIL),

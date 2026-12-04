@@ -327,6 +327,7 @@ public enum FeatureSettingsSCoreEN implements FeatureSettingsInterface {
     ifBlockLocationX("ifBlockLocationX", "If block location X", new String[]{}, Material.ANVIL),
     ifBlockLocationY("ifBlockLocationY", "If block location Y", new String[]{}, Material.ANVIL),
     ifBlockLocationZ("ifBlockLocationZ", "If block location Z", new String[]{}, Material.ANVIL),
+    ifBlockWorld("ifBlockWorld", "If block world", new String[]{}, Material.ANVIL),
     ifBlocking("ifBlocking", "If blocking", new String[]{}, null),
     ifCanBreakTargetedBlock("ifCanBreakTargetedBlock", "If Can Break Targeted Block", new String[]{}, Material.ANVIL),
     ifContainerContains("ifContainerContains", "If container contains", new String[]{}, Material.ANVIL),
