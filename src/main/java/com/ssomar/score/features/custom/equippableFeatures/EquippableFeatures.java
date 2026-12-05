@@ -300,6 +300,20 @@ public class EquippableFeatures extends FeatureWithHisOwnEditor<EquippableFeatur
         }
     }
 
+    /**
+     * Paper names the getter canBeSheared(), Spigot isCanBeSheared(): calling one of them directly fails with a
+     * NoSuchMethodError on the other server (backlog c1129).
+     */
+    private static boolean readCanBeSheared(EquippableComponent equippable) {
+        for (String name : new String[]{"canBeSheared", "isCanBeSheared"}) {
+            try {
+                return (Boolean) EquippableComponent.class.getMethod(name).invoke(equippable);
+            } catch (Throwable ignored) {
+            }
+        }
+        return false;
+    }
+
     @Override
     public void loadFromItemMeta(@NotNull FeatureForItemArgs args) {
 
@@ -324,7 +338,7 @@ public class EquippableFeatures extends FeatureWithHisOwnEditor<EquippableFeatur
                 }
                 // can_be_sheared / shearing_sound only exist in the 26.x API
                 if (SCore.is26v1Plus()) {
-                    canBeSheared.setValue(equippable.canBeSheared());
+                    canBeSheared.setValue(readCanBeSheared(equippable));
                     enableShearingSound.setValue(equippable.getShearingSound() != null);
                     shearingSound.setValue(Optional.ofNullable(equippable.getShearingSound()));
                 }
