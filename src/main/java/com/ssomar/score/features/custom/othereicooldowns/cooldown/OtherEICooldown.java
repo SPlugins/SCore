@@ -1,5 +1,6 @@
 package com.ssomar.score.features.custom.othereicooldowns.cooldown;
 
+import com.ssomar.score.splugin.SPlugins;
 import com.ssomar.executableitems.ExecutableItems;
 import com.ssomar.score.editor.Suggestion;
 import com.ssomar.score.features.FeatureInterface;
@@ -65,7 +66,7 @@ public class OtherEICooldown extends FeatureWithHisOwnEditor<OtherEICooldown, Ot
             if (activatorsList.getValue().contains("ALL")) {
                 for (Object act : sObjectWithActivators.getActivators().getActivators().values()) {
                     SActivator sActivator = (SActivator) act;
-                    Cooldown cooldown = new Cooldown(ExecutableItems.plugin, ei, sActivator, player.getUniqueId(), this.cooldown.getValue(player.getUniqueId(), sp).get(), isCooldownInTicks.getValue(), System.currentTimeMillis(), false);
+                    Cooldown cooldown = new Cooldown(SPlugins.of(ExecutableItems.plugin), ei, sActivator, player.getUniqueId(), this.cooldown.getValue(player.getUniqueId(), sp).get(), isCooldownInTicks.getValue(), System.currentTimeMillis(), false);
                     CooldownsManager.getInstance().addCooldown(cooldown);
                     //SsomarDev.testMsg("Added cooldown " + cooldown.getId() + " to " + player.getName(), true);
                 }
@@ -74,7 +75,7 @@ public class OtherEICooldown extends FeatureWithHisOwnEditor<OtherEICooldown, Ot
                     for (Object act : sObjectWithActivators.getActivators().getActivators().values()) {
                         SActivator sActivator = (SActivator) act;
                         if (activator.equals(sActivator.getId())) {
-                            Cooldown cooldown = new Cooldown(ExecutableItems.plugin, ei, sActivator, player.getUniqueId(), this.cooldown.getValue(player.getUniqueId(), sp).get(), isCooldownInTicks.getValue(), System.currentTimeMillis(), false);
+                            Cooldown cooldown = new Cooldown(SPlugins.of(ExecutableItems.plugin), ei, sActivator, player.getUniqueId(), this.cooldown.getValue(player.getUniqueId(), sp).get(), isCooldownInTicks.getValue(), System.currentTimeMillis(), false);
                             CooldownsManager.getInstance().addCooldown(cooldown);
                         }
                     }
