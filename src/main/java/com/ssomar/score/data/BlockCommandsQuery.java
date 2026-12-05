@@ -29,6 +29,7 @@ public class BlockCommandsQuery {
 
 
     public static void createNewTable(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         if(Database.DEBUG) Utils.sendConsoleMsg("BlockCommandsQuery createNewTable");
         Statement stmt = null;
         try {
@@ -51,6 +52,7 @@ public class BlockCommandsQuery {
 
 
     public static void insertCommand(Connection conn, List<BlockRunCommand> commands) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("BlockCommandsQuery insertCommand");
         String sql = "INSERT INTO " + TABLE_COMMANDS_BLOCK + " (" + COL_UUID_LAUNCHER + "," + COL_BLOCK_X + "," + COL_BLOCK_Y + "," + COL_BLOCK_Z + "," + COL_BLOCK_WORLD + "," + COL_BRUT_COMMAND + "," + COL_RUN_TIME + "," + COL_ACTION_INFO + ") VALUES(?,?,?,?,?,?,?,?)";
 
@@ -96,6 +98,7 @@ public class BlockCommandsQuery {
 
 
     public static void deleteCommands(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("BlockCommandsQuery deleteCommands");
         String sql = "DELETE FROM " + TABLE_COMMANDS_BLOCK;
 
@@ -118,6 +121,7 @@ public class BlockCommandsQuery {
     }
 
     public static List<BlockRunCommand> selectAllCommands(Connection conn) {
+        if (conn == null) return new ArrayList<>(); // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("BlockCommandsQuery selectAllCommands");
         String sql = "SELECT " + COL_BRUT_COMMAND + "," + COL_RUN_TIME + "," + COL_ACTION_INFO + " FROM " + TABLE_COMMANDS_BLOCK + " ORDER BY " + COL_RUN_TIME;
 

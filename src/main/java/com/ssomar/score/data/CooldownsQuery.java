@@ -53,6 +53,7 @@ public class CooldownsQuery {
 
 
     public static void createNewTable(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("CooldownsQuery createNewTable");
         Statement stmt = null;
         try {
@@ -114,6 +115,7 @@ public class CooldownsQuery {
 
 
     public static void insertCooldowns(Connection conn, List<Cooldown> cooldowns) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("CooldownsQuery insertCooldowns");
         String sql = "INSERT INTO " + TABLE_COOLDOWNS + " (" + COL_ID + "," + COL_UUID + "," + COL_COOLDOWN + "," + COL_IS_IN_TICK + "," + COL_IS_GLOBAL + "," + COL_TIME + "," + COL_PAUSED+ "," + COL_PAUSE_OFFLINE + "," + COL_PAUSE_PLACEHOLDERS_CONDITIONS + ") VALUES(?,?,?,?,?,?,?,?,?)";
 
@@ -155,6 +157,7 @@ public class CooldownsQuery {
     }
 
     public static List<Cooldown> getCooldownsOf(Connection conn, UUID uuid) {
+        if (conn == null) return new ArrayList<>(); // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("CooldownsQuery getCooldownsOf");
         String sql = "SELECT " + COL_ID + "," + COL_UUID + "," + COL_COOLDOWN + "," + COL_IS_IN_TICK + "," + COL_IS_GLOBAL + "," + COL_TIME + "," + COL_PAUSED + "," + COL_PAUSE_OFFLINE + "," + COL_PAUSE_PLACEHOLDERS_CONDITIONS + " FROM " + TABLE_COOLDOWNS + " where " + COL_UUID + "=?";
 
@@ -210,6 +213,7 @@ public class CooldownsQuery {
     }
 
     public static List<Cooldown> getGlobalCooldowns(Connection conn) {
+        if (conn == null) return new ArrayList<>(); // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("CooldownsQuery getGlobalCooldowns");
         String sql = "SELECT " + COL_ID + "," + COL_UUID + "," + COL_COOLDOWN + "," + COL_IS_IN_TICK + "," + COL_IS_GLOBAL + "," + COL_TIME + " FROM " + TABLE_COOLDOWNS + " where " + COL_IS_GLOBAL + "=1";
 
@@ -254,6 +258,7 @@ public class CooldownsQuery {
     }
 
     public static void deleteCooldownsOf(Connection conn, UUID uuid) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("CooldownsQuery deleteCooldownsOf");
 
         String sql = "DELETE FROM " + TABLE_COOLDOWNS + " where " + COL_UUID + "=?";
@@ -278,6 +283,7 @@ public class CooldownsQuery {
     }
 
     public static void deleteGlobalCooldowns(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("CooldownsQuery deleteGlobalCooldowns");
 
         String sql = "DELETE FROM " + TABLE_COOLDOWNS + " where " + COL_IS_GLOBAL + "=1";
