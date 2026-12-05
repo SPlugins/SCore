@@ -177,6 +177,7 @@ public class SCore extends JavaPlugin implements SPlugin {
     private static boolean is26v1 = false;
     private static boolean is26v2 = false;
     private static boolean is26v3 = false;
+    private static boolean is26v4 = false;
     /* A Minecraft version released after this build of SCore: handled like the newest version SCore knows */
     private static boolean isNewerThanKnownVersions = false;
 
@@ -390,6 +391,10 @@ public class SCore extends JavaPlugin implements SPlugin {
         return is26v3;
     }
 
+    public static boolean is26v4() {
+        return is26v4;
+    }
+
 
     /* The server is in 1.10 or - ? */
     public static boolean is1v10Less() {
@@ -505,7 +510,11 @@ public class SCore extends JavaPlugin implements SPlugin {
     }
 
     public static boolean is26v3Plus() {
-        return is26v3() || isNewerThanKnownVersions;
+        return is26v3() || is26v4Plus();
+    }
+
+    public static boolean is26v4Plus() {
+        return is26v4() || isNewerThanKnownVersions;
     }
 
     public static boolean isVersionBetween(String version1, String version2) {
@@ -989,6 +998,7 @@ public class SCore extends JavaPlugin implements SPlugin {
     }
 
     public static void initVersion() {
+        is26v4 = Bukkit.getServer().getVersion().contains("26.4");
         is26v3 = Bukkit.getServer().getVersion().contains("26.3");
         is26v2 = Bukkit.getServer().getVersion().contains("26.2");
         is26v1 = Bukkit.getServer().getVersion().contains("26.1");
@@ -1068,7 +1078,7 @@ public class SCore extends JavaPlugin implements SPlugin {
 
     public void displayVersion() {
         Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Version of the server &6" + Bukkit.getServer().getVersion()+ " &7!");
-        if (isNewerThanKnownVersions) Utils.sendConsoleMsg(SCore.NAME_COLOR + " &eThis Minecraft version is newer than this build of SCore, it is handled like &626.3&e. Check if an update of SCore is available.");
+        if (isNewerThanKnownVersions) Utils.sendConsoleMsg(SCore.NAME_COLOR + " &eThis Minecraft version is newer than this build of SCore, it is handled like &626.4&e. Check if an update of SCore is available.");
         if(false){
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is Folia &6" + SCore.isFolia() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is Spigot &6" + SCore.isSpigot() + " &7!");
@@ -1110,6 +1120,7 @@ public class SCore extends JavaPlugin implements SPlugin {
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v1 &6" + SCore.is26v1() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v2 &6" + SCore.is26v2() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v3 &6" + SCore.is26v3() + " &7!");
+            Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v4 &6" + SCore.is26v4() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 1v10Less &6" + SCore.is1v10Less() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 1v11Less &6" + SCore.is1v11Less() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 1v12Less &6" + SCore.is1v12Less() + " &7!");
@@ -1134,6 +1145,7 @@ public class SCore extends JavaPlugin implements SPlugin {
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v1Plus &6" + SCore.is26v1Plus() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v2Plus &6" + SCore.is26v2Plus() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v3Plus &6" + SCore.is26v3Plus() + " &7!");
+            Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v4Plus &6" + SCore.is26v4Plus() + " &7!");
         }
     }
 
