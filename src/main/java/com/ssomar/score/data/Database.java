@@ -21,6 +21,9 @@ public class Database {
 
     public static boolean DEBUG = false;
 
+    /** True when the database could not be opened at startup: connect() then returns null without trying again (no error spam). */
+    private static boolean unavailable = false;
+
     private String fileName;
 
     public static Database getInstance() {
@@ -33,6 +36,15 @@ public class Database {
     public void load() {
         fileName = "data.db";
         if (!GeneralConfig.getInstance().isUseMySQL()) createNewDatabase();
+        unavailable = false;
+        if (connect() == null) {
+            unavailable = true;
+            /* No database (e.g. Paper 1.12 on an arm64 Mac: its SQLite driver has no native library for it). SCore starts
+             * anyway: the queries get a null connection and do nothing, so what is saved in the database (cooldowns,
+             * delayed commands, uses per day, temporary attributes...) is only kept until the next restart. */
+            Utils.sendConsoleMsg(SCore.NAME_COLOR + " &cCould not open the database (" + (GeneralConfig.getInstance().isUseMySQL() ? "MySQL" : "plugins/SCore/" + fileName) + "): SCore starts without it. Cooldowns, delayed commands and the other saved data are kept only until the next restart. The error is above.");
+            return;
+        }
         SecurityOPQuery.createNewTable(connect());
         CommandsQuery.createNewTable(connect());
         CooldownsQuery.createNewTable(connect());
@@ -69,6 +81,7 @@ public class Database {
     }
 
     public Connection connect(boolean forceReopen) {
+        if (unavailable) return null;
         // SQLite connection string
         try {
             Class.forName("org.sqlite.JDBC");

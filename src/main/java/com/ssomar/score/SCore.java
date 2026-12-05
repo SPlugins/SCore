@@ -882,7 +882,8 @@ public class SCore extends JavaPlugin implements SPlugin {
         }
 
         try {
-            Database.getInstance().connect().close();
+            java.sql.Connection dbConnection = Database.getInstance().connect();
+            if (dbConnection != null) dbConnection.close();
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
