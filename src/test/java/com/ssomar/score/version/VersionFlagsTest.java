@@ -70,4 +70,24 @@ class VersionFlagsTest {
         assertTrue(SCore.is26v4Plus());
         assertTrue(SCore.is1v12Plus());
     }
+
+    @Test
+    void releaseCandidateVersionString() throws Exception {
+        // Paper 26.4 RC builds: "(MC: 26.4 Release Candidate 1)"; isVersionBetween threw NumberFormatException and
+        // disabled ExecutableItems while it created its default items
+        serverVersion("26.4-rc-1-DEV-7ee47d9 (MC: 26.4 Release Candidate 1)");
+        assertTrue(SCore.is26v4());
+        assertTrue(SCore.isVersionBetween("1.21.4", ""));
+        assertTrue(SCore.isVersionBetween("26.4", "26.4"));
+        assertFalse(SCore.isVersionBetween("1.12", "1.21.11"));
+        assertFalse(SCore.isVersionBetween("26.5", ""));
+    }
+
+    @Test
+    void isVersionBetweenOnAReleaseString() throws Exception {
+        serverVersion("1.21.11-132-abcdef (MC: 1.21.11)");
+        assertTrue(SCore.isVersionBetween("1.21.4", "1.21.11"));
+        assertTrue(SCore.isVersionBetween("1_20_5.yml", ""));
+        assertFalse(SCore.isVersionBetween("26.1", ""));
+    }
 }
