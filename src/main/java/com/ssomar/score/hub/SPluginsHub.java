@@ -109,7 +109,16 @@ public final class SPluginsHub {
     private SPluginsHub() {
     }
 
+    /** opens the Hub on a tab (the buttons of the welcome message) */
+    public static void open(Player p, ScreenMode forced, Tab tab) {
+        State st = STATES.computeIfAbsent(p.getUniqueId(), u -> new State());
+        st.tab = tab;
+        st.page = 0;
+        open(p, forced);
+    }
+
     public static void open(Player p, ScreenMode forced) {
+        HubData.markOpened(p);
         State st = STATES.computeIfAbsent(p.getUniqueId(), u -> new State());
         if (forced != null) Screens.setPlayerMode(p, forced);
         // asking for PINNED again runs the cursor test again (after installing a shader pack fix, for example)

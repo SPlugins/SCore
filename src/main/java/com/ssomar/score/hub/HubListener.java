@@ -13,15 +13,16 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
-/** Opt-in messages to the admins (score.hub) when they join: Hub reminder and, once, a review request. */
+/** Messages to the admins (score.hub) when they join: the Hub welcome (HubWelcome), and the opt-in Hub reminder and review request. */
 public final class HubListener implements Listener {
 
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         Player p = e.getPlayer();
         GeneralConfig c = GeneralConfig.getInstance();
-        if (!c.isHubJoinNotification() && !c.isHubReviewReminder()) return;
         if (!p.hasPermission("score.hub")) return;
+        if (c.isHubJoinWelcome()) HubWelcome.schedule(p);
+        if (!c.isHubJoinNotification() && !c.isHubReviewReminder()) return;
         SCore.schedulerHook.runEntityTask(() -> {
             if (!p.isOnline()) return;
             if (c.isHubJoinNotification()) sendRunLine(p, TM.g(Text.HUB_JOIN));

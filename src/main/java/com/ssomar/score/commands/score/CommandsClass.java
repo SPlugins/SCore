@@ -159,6 +159,22 @@ public final class CommandsClass implements CommandExecutor, TabExecutor {
                     com.ssomar.score.hub.HubAssistant.command(player, args);
                     break;
                 }
+                if (args.length > 0 && args[0].equalsIgnoreCase("welcome")) {
+                    String w = args.length > 1 ? args[1].toLowerCase() : "";
+                    if (w.equals("off")) {
+                        com.ssomar.score.hub.HubData.setWelcomeHidden(player, true);
+                        player.sendMessage(StringConverter.coloredString(com.ssomar.score.languages.messages.TM.g(com.ssomar.score.languages.messages.Text.HUB_WELCOME_HIDDEN)));
+                    } else if (w.equals("on")) {
+                        com.ssomar.score.hub.HubData.setWelcomeHidden(player, false);
+                        player.sendMessage(StringConverter.coloredString(com.ssomar.score.languages.messages.TM.g(com.ssomar.score.languages.messages.Text.HUB_WELCOME_SHOWN)));
+                    } else com.ssomar.score.hub.HubWelcome.preview(player);
+                    break;
+                }
+                if (args.length > 0 && (args[0].equalsIgnoreCase("assistant") || args[0].equalsIgnoreCase("news"))) {
+                    com.ssomar.score.hub.SPluginsHub.open(player, null, args[0].equalsIgnoreCase("assistant")
+                            ? com.ssomar.score.hub.SPluginsHub.Tab.ASSISTANT : com.ssomar.score.hub.SPluginsHub.Tab.NEWS);
+                    break;
+                }
                 com.ssomar.score.hub.SPluginsHub.open(player, args.length > 0 ? com.ssomar.score.hub.HubAlias.modeArgPublic(args[0]) : null);
                 break;
             case "no-translated":
@@ -1205,7 +1221,7 @@ public final class CommandsClass implements CommandExecutor, TabExecutor {
                 switch (args[0].toLowerCase()) {
                     case "hub":
                         if (args.length == 2) {
-                            for (String m : new String[]{"auto", "chest", "classic", "pinned", "ai"})
+                            for (String m : new String[]{"auto", "chest", "classic", "pinned", "ai", "assistant", "news", "welcome"})
                                 if (m.startsWith(args[1].toLowerCase())) arguments.add(m);
                         } else if (args.length == 3 && args[1].equalsIgnoreCase("ai") && "undo".startsWith(args[2].toLowerCase())) {
                             arguments.add("undo");
