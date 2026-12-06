@@ -139,6 +139,7 @@ public enum FeatureSettingsSCoreHI implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "जहाँ रखा जाए वो छिपाएँ", new String[]{"&7&oब्लॉक्स जिन पर रखा जा सकता है, उन्हें छिपाएँ"}, null),
     hideAdditionalTooltip("hideAdditionalTooltip", "अतिरिक्त जानकारी छिपाएँ", new String[]{"&7&oअतिरिक्त जानकारी छिपाएँ"}, null),
     hideTooltip("hideToolTip", "टूलटिप छिपाएँ", new String[]{"&7&oटूलटिप छिपाएँ"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hidePotionEffects("hidePotionEffects", "औषधि प्रभाव / बैनर टैग्स छिपाएँ", new String[]{"&7&oऔषधि प्रभाव", "&7&oऔर बैनर टैग्स छिपाएँ"}, null),
     hideUnbreakable("hideUnbreakable", "अटूट स्थिति छिपाएँ", new String[]{"&7&oअटूट स्थिति छिपाएँ"}, null),
     hideUsage("hideUsage", "उपयोग छिपाएँ", new String[]{"&7&oउपयोग छिपाएँ"}, null),

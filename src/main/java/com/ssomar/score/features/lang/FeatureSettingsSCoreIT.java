@@ -152,6 +152,7 @@ public enum FeatureSettingsSCoreIT implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "Nascondi Posizionato Su", new String[]{"&7&oNascondi dove può essere posizionato"}, null),
     hideAdditionalTooltip("hideAdditionalTooltip", "Nascondi Tooltip Aggiuntivo", new String[]{"&7&oNascondi il tooltip aggiuntivo"}, null),
     hideTooltip("hideToolTip", "Nascondi Tooltip", new String[]{"&7&oNascondi il tooltip"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hidePotionEffects("hidePotionEffects", "Nascondi Effetti Pozione / Tag Banner", new String[]{"&7&oNascondi effetti pozione", "&7&oE tag dei banner"}, null),
     hideUnbreakable("hideUnbreakable", "Nascondi Indistruttibile", new String[]{"&7&oNascondi indistruttibile"}, null),
     hideUsage("hideUsage", "Nascondi Utilizzo", new String[]{"&7&oNascondi l'utilizzo"}, null),

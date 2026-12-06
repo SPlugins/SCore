@@ -282,6 +282,7 @@ public enum FeatureSettingsSCorePL implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "Ukryj postawione na", new String[]{"&7&oUkryj postawione na"}, null),
     hidePotionEffects("hidePotionEffects", "Ukryj efekty mikstur / tagi sztandarów", new String[]{"&7&oUkryj efekty mikstur", "&7&oi tagi sztandarów"}, null),
     hideTooltip("hideToolTip", "Ukryj tooltip", new String[]{"&7&oUkryj tooltip"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hideUnbreakable("hideUnbreakable", "Ukryj niezniszczalność", new String[]{"&7&oUkryj niezniszczalność"}, null),
     hideUsage("hideUsage", "Ukryj użycie", new String[]{"&7&oUkryj użycie"}, null),
     hiders("hiders", "Ukrywacze", new String[]{"&7&oFunkcje ukrywaczy", "&7&oUkrywacze do ukrycia:", "&7&oAtrybuty, Zaklęcia, ..."}, Material.ANVIL),

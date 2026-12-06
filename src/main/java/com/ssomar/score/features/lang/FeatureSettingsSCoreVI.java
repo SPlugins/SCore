@@ -282,6 +282,7 @@ public enum FeatureSettingsSCoreVI implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "Ẩn Đặt Trên", new String[]{"&7&oẨn thông tin đặt trên"}, null),
     hidePotionEffects("hidePotionEffects", "Ẩn Hiệu Ứng Thuốc / Thẻ Banner", new String[]{"&7&oẨn hiệu ứng thuốc", "&7&ovà thẻ banner"}, null),
     hideTooltip("hideToolTip", "Ẩn Tooltip", new String[]{"&7&oẨn tooltip"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hideUnbreakable("hideUnbreakable", "Ẩn Không Thể Phá", new String[]{"&7&oẨn trạng thái không thể phá"}, null),
     hideUsage("hideUsage", "Ẩn Cách Dùng", new String[]{"&7&oẨn cách sử dụng"}, null),
     hiders("hiders", "Các Mục Ẩn", new String[]{"&7&oCác tính năng ẩn", "&7&oẨn:", "&7&oThuộc tính, Phù phép, ..."}, Material.ANVIL),

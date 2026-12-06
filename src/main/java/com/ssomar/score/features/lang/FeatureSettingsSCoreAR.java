@@ -657,6 +657,7 @@ public enum FeatureSettingsSCoreAR implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "إخفاء_موضع_على", new String[]{"&7&oإخفاء_موضع_على"}, null),
     hideAdditionalTooltip("hideAdditionalTooltip", "إخفاء_التلميح_الإضافي", new String[]{"&7&oإخفاء_التلميح_الإضافي"}, null),
     hideTooltip("hideTooltip", "إخفاء_التلميح", new String[]{"&7&oإخفاء_التلميح"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hidePotionEffects("hidePotionEffects", "إخفاء_تأثيرات_الجرعة_علامات_الراية", new String[]{"&7&oإخفاء_تأثيرات_الجرعة", "&7&oوعلامات_الراية"}, null),
     hideUnbreakable("hideUnbreakable", "إخفاء_غير_قابل_للكسر", new String[]{"&7&oإخفاء_غير_قابل_للكسر"}, null),
     hideUsage("hideUsage", "إخفاء_الاستخدام", new String[]{"&7&oإخفاء_الاستخدام"}, null),

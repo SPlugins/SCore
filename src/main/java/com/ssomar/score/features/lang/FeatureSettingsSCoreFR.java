@@ -161,6 +161,7 @@ public enum FeatureSettingsSCoreFR implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "Masquer placement", new String[]{"&7&oMasquer le placement"}, null),
     hideAdditionalTooltip("hideAdditionalTooltip", "Masquer info-bulle additionnelle", new String[]{"&7&oMasquer l'info-bulle additionnelle"}, null),
     hideTooltip("hideToolTip", "Masquer info-bulle", new String[]{"&7&oMasquer l'info-bulle"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Garder les longues lignes du lore", new String[]{"&7&oSur les clients 26.4+, l'info-bulle", "&7&ocoupe les longues lignes :", "&7&oactiver pour garder chaque ligne", "&7&odu lore sur une seule ligne"}, null),
     hidePotionEffects("hidePotionEffects", "Masquer effets de potion / tags de bannière", new String[]{"&7&oMasquer les effets de potion", "&7&oet les tags de bannière"}, null),
     hideUnbreakable("hideUnbreakable", "Masquer incassable", new String[]{"&7&oMasquer l'attribut incassable"}, null),
     hideUsage("hideUsage", "Masquer utilisation", new String[]{"&7&oMasquer l'utilisation"}, null),

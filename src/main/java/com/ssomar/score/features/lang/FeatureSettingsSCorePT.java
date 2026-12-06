@@ -148,6 +148,7 @@ public enum FeatureSettingsSCorePT implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "Ocultar Colocado Em", new String[]{"&7&oOcultar colocado em"}, null),
     hideAdditionalTooltip("hideAdditionalTooltip", "Ocultar Dica Adicional", new String[]{"&7&oOcultar dica adicional"}, null),
     hideTooltip("hideToolTip", "Ocultar Dica", new String[]{"&7&oOcultar dica"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hidePotionEffects("hidePotionEffects", "Ocultar Efeitos de Poção / Tags de Estandarte", new String[]{"&7&oOcultar efeitos de poção", "&7&oe tags de estandarte"}, null),
     hideUnbreakable("hideUnbreakable", "Ocultar Inquebrável", new String[]{"&7&oOcultar inquebrável"}, null),
     hideUsage("hideUsage", "Ocultar Uso", new String[]{"&7&oOcultar uso"}, null),

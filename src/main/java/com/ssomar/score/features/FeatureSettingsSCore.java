@@ -180,6 +180,7 @@ public enum FeatureSettingsSCore implements FeatureSettingsInterface {
     hideAdditionalTooltip(getFeatureSettings("hideAdditionalTooltip")),
     //TODO find a way to fix this typo and accept both
     hideTooltip(getFeatureSettings("hideTooltip", "hideToolTip")),
+    keepLongLoreLines(getFeatureSettings("keepLongLoreLines")),
     hidePotionEffects(getFeatureSettings("hidePotionEffects")),
     hideUnbreakable(getFeatureSettings("hideUnbreakable")),
     hideUsage(getFeatureSettings("hideUsage")),
