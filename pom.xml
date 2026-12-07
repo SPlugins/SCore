@@ -460,6 +460,11 @@
             <id>nightexpress-releases</id>
             <url>https://repo.nightexpressdev.com/releases</url>
         </repository>
+        <repository>
+            <id>reposilite-repository-releases</id>
+            <name>IncrediblePlugins Repository</name>
+            <url>https://repo.incredibleplugins.com/releases</url>
+        </repository>
 
     </repositories>
 
@@ -757,11 +762,10 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/src/main/resources/multiverse-core-4.3.13.jar</systemPath>
         </dependency>
-
         <dependency>
-            <groupId>com.github.angeschossen</groupId>
-            <artifactId>LandsAPI</artifactId>
-            <version>7.25.4</version>
+            <groupId>com.incredibleplugins</groupId>
+            <artifactId>lands-api</artifactId>
+            <version>9.4.0</version>
             <scope>provided</scope>
         </dependency>
 
