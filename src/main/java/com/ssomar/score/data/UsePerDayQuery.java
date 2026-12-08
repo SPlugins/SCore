@@ -21,6 +21,7 @@ public class UsePerDayQuery {
     public final static String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS " + TABLE_USE_PER_DAY + " (" + COL_DATE + " TEXT NOT NULL, " + COL_PLAYER + " TEXT NOT NULL, " + COL_ID + " TEXT NOT NULL, " + COL_NB + " INTEGER NOT NULL);";
 
     public static void createNewTable(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("UsePerDayQuery createNewTable");
         Statement stmt = null;
         try {
@@ -41,6 +42,7 @@ public class UsePerDayQuery {
     }
 
     public static boolean insertPlayerUserPerDay(Connection conn, Map<String, Map<String, Map<String, Integer>>> map) {
+        if (conn == null) return false; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("UsePerDayQuery insertPlayerUserPerDay");
         purgeUserPerDay(conn);
 
@@ -86,6 +88,7 @@ public class UsePerDayQuery {
     }
 
     public static void purgeUserPerDay(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("UsePerDayQuery purgeUserPerDay");
         String sql = "DELETE FROM " + TABLE_USE_PER_DAY;
 
@@ -109,6 +112,7 @@ public class UsePerDayQuery {
 
 
     public static Map<String, Map<String, Map<String, Integer>>> loadUsePerDay(Connection conn) {
+        if (conn == null) return new HashMap<>(); // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("UsePerDayQuery loadUsePerDay");
         String sql = "SELECT * FROM " + TABLE_USE_PER_DAY + " where " + COL_DATE + "=?";
 

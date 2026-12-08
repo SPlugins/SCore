@@ -237,6 +237,7 @@ public enum FeatureSettingsSCoreZH implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "隐藏可放置信息", new String[]{"&7&o隐藏物品可放置在哪些方块上"}, null),
     hideAdditionalTooltip("hideAdditionalTooltip", "隐藏额外提示", new String[]{"&7&o隐藏额外提示信息"}, null),
     hideTooltip("hideToolTip", "隐藏提示", new String[]{"&7&o隐藏物品提示"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hidePotionEffects("hidePotionEffects", "隐藏药水效果/旗帜标签", new String[]{"&7&o隐藏药水效果", "&7&o及旗帜标签"}, null),
     hideUnbreakable("hideUnbreakable", "隐藏不可破坏标签", new String[]{"&7&o隐藏“不可破坏”标签"}, null),
     hideUsage("hideUsage", "隐藏使用次数", new String[]{"&7&o隐藏使用信息"}, null),

@@ -177,6 +177,7 @@ public class SCore extends JavaPlugin implements SPlugin {
     private static boolean is26v1 = false;
     private static boolean is26v2 = false;
     private static boolean is26v3 = false;
+    private static boolean is26v4 = false;
     /* A Minecraft version released after this build of SCore: handled like the newest version SCore knows */
     private static boolean isNewerThanKnownVersions = false;
 
@@ -390,6 +391,10 @@ public class SCore extends JavaPlugin implements SPlugin {
         return is26v3;
     }
 
+    public static boolean is26v4() {
+        return is26v4;
+    }
+
 
     /* The server is in 1.10 or - ? */
     public static boolean is1v10Less() {
@@ -505,41 +510,40 @@ public class SCore extends JavaPlugin implements SPlugin {
     }
 
     public static boolean is26v3Plus() {
-        return is26v3() || isNewerThanKnownVersions;
+        return is26v3() || is26v4Plus();
+    }
+
+    public static boolean is26v4Plus() {
+        return is26v4() || isNewerThanKnownVersions;
     }
 
     public static boolean isVersionBetween(String version1, String version2) {
-        version1 = version1.replace(".yml", "").replace("_",".");
-        version2 = version2.replace(".yml", "").replace("_",".");
-        int version1Int = 0;
-        int version2Int = 0;
+        int version1Int = versionToInt(version1.replace(".yml", "").replace("_","."));
+        String v2 = version2.replace(".yml", "").replace("_",".");
+        int version2Int = v2.isEmpty() ? Integer.MAX_VALUE : versionToInt(v2);
 
-        String[] version1Split = version1.split("\\.");
-        for (int i = 0; i < version1Split.length; i++) {
-            version1Int += (int) (Integer.parseInt(version1Split[i].trim()) * Math.pow(100, 3 - i));
-        }
-        if(!version2.isEmpty()) {
-            String[] version2Split = version2.split("\\.");
-            for (int i = 0; i < version2Split.length; i++) {
-                version2Int += (int) (Integer.parseInt(version2Split[i].trim()) * Math.pow(100, 3 - i));
-            }
-        }
-        else version2Int = Integer.MAX_VALUE;
-
-        String serverVersion = Bukkit.getServer().getVersion().split(":")[1].replace(")","");
-        int serverVersionInt = 0;
-        String[] serverVersionSplit = serverVersion.split("\\.");
-        for (int i = 0; i < serverVersionSplit.length; i++) {
-            serverVersionInt += (int) (Integer.parseInt(serverVersionSplit[i].trim()) * Math.pow(100, 3 - i));
-        }
-
-
-        /* SsomarDev.testMsg("serverVersion: "+serverVersion+" >> "+serverVersionInt, true);
-        SsomarDev.testMsg("version1: "+version1+" >> "+version1Int, true);
-        SsomarDev.testMsg("version2: "+version2+" >> "+version2Int, true);*/
+        String version = Bukkit.getServer().getVersion();
+        int index = version.indexOf("MC: ");
+        String serverVersion = index == -1 ? version : version.substring(index + 4);
+        int serverVersionInt = versionToInt(serverVersion);
 
         return serverVersionInt >= version1Int && serverVersionInt <= version2Int;
+    }
 
+    /**
+     * "26.4" -> 26040000, "1.21.11" -> 1211100. Only the leading "x.y.z" counts, so a pre-release such as
+     * "26.4 Release Candidate 1" or "26.4-rc-1" reads as 26.4 instead of throwing NumberFormatException (it disabled
+     * ExecutableItems on Paper 26.4 RC builds).
+     */
+    static int versionToInt(String version) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\d+(\\.\\d+)*").matcher(version.trim());
+        if (!m.find()) return 0;
+        String[] parts = m.group().split("\\.");
+        int value = 0;
+        for (int i = 0; i < parts.length && i < 4; i++) {
+            value += (int) (Integer.parseInt(parts[i]) * Math.pow(100, 3 - i));
+        }
+        return value;
     }
 
 
@@ -882,7 +886,8 @@ public class SCore extends JavaPlugin implements SPlugin {
         }
 
         try {
-            Database.getInstance().connect().close();
+            java.sql.Connection dbConnection = Database.getInstance().connect();
+            if (dbConnection != null) dbConnection.close();
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -988,6 +993,7 @@ public class SCore extends JavaPlugin implements SPlugin {
     }
 
     public static void initVersion() {
+        is26v4 = Bukkit.getServer().getVersion().contains("26.4");
         is26v3 = Bukkit.getServer().getVersion().contains("26.3");
         is26v2 = Bukkit.getServer().getVersion().contains("26.2");
         is26v1 = Bukkit.getServer().getVersion().contains("26.1");
@@ -1067,7 +1073,7 @@ public class SCore extends JavaPlugin implements SPlugin {
 
     public void displayVersion() {
         Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Version of the server &6" + Bukkit.getServer().getVersion()+ " &7!");
-        if (isNewerThanKnownVersions) Utils.sendConsoleMsg(SCore.NAME_COLOR + " &eThis Minecraft version is newer than this build of SCore, it is handled like &626.3&e. Check if an update of SCore is available.");
+        if (isNewerThanKnownVersions) Utils.sendConsoleMsg(SCore.NAME_COLOR + " &eThis Minecraft version is newer than this build of SCore, it is handled like &626.4&e. Check if an update of SCore is available.");
         if(false){
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is Folia &6" + SCore.isFolia() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is Spigot &6" + SCore.isSpigot() + " &7!");
@@ -1109,6 +1115,7 @@ public class SCore extends JavaPlugin implements SPlugin {
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v1 &6" + SCore.is26v1() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v2 &6" + SCore.is26v2() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v3 &6" + SCore.is26v3() + " &7!");
+            Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v4 &6" + SCore.is26v4() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 1v10Less &6" + SCore.is1v10Less() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 1v11Less &6" + SCore.is1v11Less() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 1v12Less &6" + SCore.is1v12Less() + " &7!");
@@ -1133,6 +1140,7 @@ public class SCore extends JavaPlugin implements SPlugin {
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v1Plus &6" + SCore.is26v1Plus() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v2Plus &6" + SCore.is26v2Plus() + " &7!");
             Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v3Plus &6" + SCore.is26v3Plus() + " &7!");
+            Utils.sendConsoleMsg(SCore.NAME_COLOR + " &7Is 26v4Plus &6" + SCore.is26v4Plus() + " &7!");
         }
     }
 

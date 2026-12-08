@@ -250,6 +250,7 @@ public enum FeatureSettingsSCoreRU implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "Скрыть Размещение", new String[]{"&7&oСкрыть размещение"}, null),
     hideAdditionalTooltip("hideAdditionalTooltip", "Скрыть Доп. Подсказку", new String[]{"&7&oСкрыть дополнительную подсказку"}, null),
     hideTooltip("hideToolTip", "Скрыть Подсказку", new String[]{"&7&oСкрыть подсказку"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hidePotionEffects("hidePotionEffects", "Скрыть Эффекты Зелий/Теги Баннера", new String[]{"&7&oСкрыть эффекты зелий", "&7&oи теги баннера"}, null),
     hideUnbreakable("hideUnbreakable", "Скрыть Неразрушимость", new String[]{"&7&oСкрыть неразрушимость"}, null),
     hideUsage("hideUsage", "Скрыть Использование", new String[]{"&7&oСкрыть использование"}, null),

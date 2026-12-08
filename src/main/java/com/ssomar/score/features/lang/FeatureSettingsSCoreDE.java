@@ -339,6 +339,7 @@ public enum FeatureSettingsSCoreDE implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "Platziert-Auf verstecken", new String[]{"&7&oPlatziert-Auf verstecken"},  null),
     hidePotionEffects("hidePotionEffects", "Trank-Effekte / Banner-Tags verstecken", new String[]{"&7&oTrank-Effekte und",  "&7&oBanner-Tags verstecken"},  null),
     hideTooltip("hideToolTip", "Tooltip verstecken", new String[]{"&7&oTooltip verstecken"},  null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hideUnbreakable("hideUnbreakable", "Unzerstörbar verstecken", new String[]{"&7&oUnzerstörbar verstecken"},  null),
     hideUsage("hideUsage", "Verwendung verstecken", new String[]{"&7&oVerwendung verstecken"},  null),
     hiders("hiders", "Verstecker", new String[]{"&7&oDie Verstecker-Funktionen", "&7&oVerstecker für:", "&7&oAttribute, Verzauberungen, ..."}, Material.ANVIL),

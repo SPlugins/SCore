@@ -113,7 +113,8 @@ public class NewEditorInteractionsListener implements Listener {
         }
 
         int slot = e.getSlot();
-        ItemStack itemS = e.getView().getItem(slot);
+        // clicked inventory, not e.getView(): InventoryView is a class before 1.21 (see InventoryViewUtils)
+        ItemStack itemS = e.getClickedInventory().getItem(slot);
         //boolean notNullItem = itemS!=null;
 
         try {

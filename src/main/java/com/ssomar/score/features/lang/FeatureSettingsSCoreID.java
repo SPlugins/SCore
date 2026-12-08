@@ -330,6 +330,7 @@ public enum FeatureSettingsSCoreID implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "Sembunyikan penempatan", new String[]{"&7&oSembunyikan penempatan"}, null),
     hidePotionEffects("hidePotionEffects", "Sembunyikan efek ramuan / tag spanduk", new String[]{"&7&oSembunyikan efek ramuan", "&7&odan tag spanduk"}, null),
     hideTooltip("hideToolTip", "Sembunyikan tooltip", new String[]{"&7&oSembunyikan tooltip"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hideUnbreakable("hideUnbreakable", "Sembunyikan tidak dapat hancur", new String[]{"&7&oSembunyikan tidak dapat hancur"}, null),
     hideUsage("hideUsage", "Sembunyikan penggunaan", new String[]{"&7&oSembunyikan penggunaan"}, null),
     hiders("hiders", "Penyembunyi", new String[]{"&7&oFitur penyembunyi", "&7&oPenyembunyi untuk:", "&7&oAtribut, Enchant, ..."}, Material.ANVIL),

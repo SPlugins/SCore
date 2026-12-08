@@ -315,6 +315,7 @@ public enum FeatureSettingsSCoreEN implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "Hide placed on", new String[]{"&7&oHide placed on"}, null),
     hidePotionEffects("hidePotionEffects", "Hide potion effects / banner tags", new String[]{"&7&oHide Potion effects", "&7&oand banner tags"}, null),
     hideTooltip("hideToolTip", "Hide tool tip", new String[]{"&7&oHide tool tip"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hideUnbreakable("hideUnbreakable", "Hide unbreakable", new String[]{"&7&oHide unbreakable"}, null),
     hideUsage("hideUsage", "Hide usage", new String[]{"&7&oHide usage"}, null),
     hiders("hiders", "Hiders", new String[]{"&7&oThe hiders features", "&7&oHiders to hide:", "&7&oAttributes, Enchants, ..."}, Material.ANVIL),

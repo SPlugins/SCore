@@ -326,6 +326,7 @@ public enum FeatureSettingsSCoreES implements FeatureSettingsInterface {
     hidePlacedOn("hidePlacedOn", "Ocultar colocado en", new String[]{"&7&oOcultar colocado en"}, null),
     hidePotionEffects("hidePotionEffects", "Ocultar efectos de poción / etiquetas de estandarte", new String[]{"&7&oOcultar efectos de poción", "&7&oy etiquetas de estandarte"}, null),
     hideTooltip("hideToolTip", "Ocultar información emergente", new String[]{"&7&oOcultar información emergente"}, null),
+    keepLongLoreLines("keepLongLoreLines", "Keep long lore lines", new String[]{"&7&oOn 26.4+ clients the tooltip", "&7&owraps long lines: enable to", "&7&okeep each lore line on one line"}, null),
     hideUnbreakable("hideUnbreakable", "Ocultar irrompible", new String[]{"&7&oOcultar irrompible"}, null),
     hideUsage("hideUsage", "Ocultar uso", new String[]{"&7&oOcultar uso"}, null),
     hiders("hiders", "Ocultadores", new String[]{"&7&oLas características de ocultación", "&7&oOcultadores para ocultar:", "&7&oAtributos, Encantamientos, ..."}, Material.ANVIL),
