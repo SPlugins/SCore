@@ -27,6 +27,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -139,7 +140,7 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
         // Copypasted from https://www.spigotmc.org/threads/how-to-create-heads-with-custom-base64-texture.352562/
         ItemStack head = new ItemStack(Material.getMaterial("SKULL_ITEM"), 1, (short)3);
         SkullMeta meta = (SkullMeta) head.getItemMeta();
-        GameProfile profile = new GameProfile(UUID.randomUUID(), "");
+        GameProfile profile = new GameProfile(UUID.nameUUIDFromBytes(value.getBytes(StandardCharsets.UTF_8)), "");
         profile.getProperties().put("textures", new Property("textures", value));
         Field profileField = null;
         try {
@@ -364,7 +365,7 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
         } else if (!headAlreadySet && headValue.getValue().isPresent()) {
             // 1.12 or lower
             // Copypasted from https://www.spigotmc.org/threads/how-to-create-heads-with-custom-base64-texture.352562/
-            GameProfile profile = new GameProfile(UUID.randomUUID(), "");
+            GameProfile profile = new GameProfile(UUID.nameUUIDFromBytes(headValue.getValue().get().getBytes(StandardCharsets.UTF_8)), "");
             profile.getProperties().put("textures", new Property("textures", headValue.getValue().get()));
             Field profileField = null;
             try {
