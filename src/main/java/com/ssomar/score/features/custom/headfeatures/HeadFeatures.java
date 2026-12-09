@@ -39,6 +39,9 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
     private UncoloredStringFeature headValue;
     private UncoloredStringFeature headDBID;
 
+    /**
+     * Creates the head feature group (headValue + headDBID) under the given parent.
+     */
     public HeadFeatures(FeatureParentInterface parent) {
         super(parent, FeatureSettingsSCore.headFeatures);
         reset();
@@ -59,6 +62,10 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
         return errors;
     }
 
+    /**
+     * Builds the raw head item from headDBID (HeadDatabase/HeadDB) or headValue (base64 texture),
+     * falling back to a plain item of {@code or}. Use {@link #getHeadOr(Material)} instead.
+     */
     private ItemStack getHeadOrSub(Material or) {
         if (headDBID.getValue().isPresent()) {
             if (SCore.hasHeadDatabase) {
@@ -82,42 +89,74 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
                     SCore.plugin.getLogger().severe(" If you use HeadDB, be sure that the plugin has finish to fetch all the custom head (generally it takes 20-30 seconds after the start of the server) !");
                 }
             }
-        } else if (headValue.getValue().isPresent() && !SCore.is1v12Less()) {
-            ItemStack newHead = new ItemStack(Material.PLAYER_HEAD);
-            SkullMeta itemMeta = (SkullMeta) newHead.getItemMeta();
-
-            if (SCore.is1v18Plus()) {
-                try {
-                    newHead = HeadBuilder118.getHead(HeadBuilder118.getUrlFromBase64(headValue.getValue().get()).toString());
-                } catch (Exception e) {
-                    SCore.plugin.getLogger().severe("Error when creating the Head with headValue: " + headValue.getValue().get() + " - " + e.getMessage());
-                }
-            } else {
-                GameProfile profile = getGameProfile(this.headValue.getValue().get());
-                Field profileField = null;
-                try {
-                    profileField = itemMeta.getClass().getDeclaredField("profile");
-                } catch (NoSuchFieldException e1) {
-                    e1.printStackTrace();
-                } catch (SecurityException e1) {
-                    e1.printStackTrace();
-                }
-                profileField.setAccessible(true);
-                try {
-                    profileField.set(itemMeta, profile);
-                } catch (IllegalArgumentException e) {
-                    e.printStackTrace();
-                } catch (IllegalAccessException e) {
-                    e.printStackTrace();
-                }
-                newHead.setItemMeta((ItemMeta) itemMeta);
-            }
-            return newHead;
+        } else if (headValue.getValue().isPresent() && SCore.is1v13Plus()) {
+            return createHeadFromValue_1v13_to_latest(headValue.getValue().get());
+        } else if (headValue.getValue().isPresent() && SCore.is1v12Less()) {
+            return createHeadFromValue_1v8_to_1v12(headValue.getValue().get());
         }
 
         return new ItemStack(or);
     }
 
+    /**
+     * Builds a player head skinned with the given base64 texture value
+     * (HeadBuilder118 on 1.18+, reflection on the "profile" field below that).
+     */
+    private ItemStack createHeadFromValue_1v13_to_latest(String value) {
+        ItemStack newHead = new ItemStack(Material.PLAYER_HEAD);
+        SkullMeta itemMeta = (SkullMeta) newHead.getItemMeta();
+
+        if (SCore.is1v18Plus()) {
+            try {
+                newHead = HeadBuilder118.getHead(HeadBuilder118.getUrlFromBase64(value).toString());
+            } catch (Exception e) {
+                SCore.plugin.getLogger().severe("Error when creating the Head with headValue: " + value + " - " + e.getMessage());
+            }
+        } else if (SCore.is1v13Plus()) {
+            GameProfile profile = getGameProfile(value);
+            Field profileField = null;
+            try {
+                profileField = itemMeta.getClass().getDeclaredField("profile");
+            } catch (NoSuchFieldException e1) {
+                e1.printStackTrace();
+            } catch (SecurityException e1) {
+                e1.printStackTrace();
+            }
+            profileField.setAccessible(true);
+            try {
+                profileField.set(itemMeta, profile);
+            } catch (IllegalArgumentException e) {
+                e.printStackTrace();
+            } catch (IllegalAccessException e) {
+                e.printStackTrace();
+            }
+            newHead.setItemMeta((ItemMeta) itemMeta);
+        }
+        return newHead;
+    }
+
+    private ItemStack createHeadFromValue_1v8_to_1v12(String value) {
+        // Copypasted from https://www.spigotmc.org/threads/how-to-create-heads-with-custom-base64-texture.352562/
+        ItemStack head = new ItemStack(Material.getMaterial("SKULL_ITEM"), 1, (short)3);
+        SkullMeta meta = (SkullMeta) head.getItemMeta();
+        GameProfile profile = new GameProfile(UUID.randomUUID(), "");
+        profile.getProperties().put("textures", new Property("textures", value));
+        Field profileField = null;
+        try {
+            profileField = meta.getClass().getDeclaredField("profile");
+            profileField.setAccessible(true);
+            profileField.set(meta, profile);
+        } catch (IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException e) {
+            e.printStackTrace();
+        }
+        head.setItemMeta(meta);
+        return head;
+    }
+
+    /**
+     * Returns the configured custom head item, or a plain item of {@code or} if no head is set.
+     * Custom-texture heads are passed through an inventory so they serialize correctly.
+     */
     public ItemStack getHeadOr(Material or) {
         ItemStack item = getHeadOrSub(or);
 
@@ -138,6 +177,9 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
         return item;
     }
 
+    /**
+     * Creates a dummy GameProfile carrying the given base64 texture, used to skin heads on pre-1.18 servers.
+     */
     public GameProfile getGameProfile(String input) {
         GameProfile profile = new GameProfile(UUID.fromString("b33183ad-e9c0-4d48-8eea-f8c9358d3568"), "test");
         profile.getProperties().put("textures", new Property("textures", input));
@@ -160,9 +202,7 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
         String[] finalDescription = new String[getEditorDescription().length + 3];
         System.arraycopy(getEditorDescription(), 0, finalDescription, 0, getEditorDescription().length);
         finalDescription[finalDescription.length - 3] = GUI.CLICK_HERE_TO_CHANGE;
-        if (SCore.is1v12Less())
-            finalDescription[finalDescription.length - 2] = "&7Head value: &c&lNot for 1.12 or lower";
-        else if (headValue.getValue().isPresent())
+        if (headValue.getValue().isPresent())
             finalDescription[finalDescription.length - 2] = "&7Head value: &a&l✔";
         else
             finalDescription[finalDescription.length - 2] = "&7Head value: &c&l✘";
@@ -192,9 +232,7 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
     @Override
     public List<FeatureInterface> getFeatures() {
         List<FeatureInterface> features = new ArrayList<>();
-        if (!SCore.is1v12Less()) {
-            features.add(headValue);
-        }
+        features.add(headValue);
         features.add(headDBID);
         return features;
     }
@@ -295,7 +333,7 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
                 }
             }
         }
-        if (!headAlreadySet && headValue.getValue().isPresent() && !SCore.is1v12Less()) {
+        if (!headAlreadySet && headValue.getValue().isPresent() && SCore.is1v13Plus()) {
 
             if (SCore.is1v18Plus()) {
                 try {
@@ -323,43 +361,53 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
                 }
 
             }
+        } else if (!headAlreadySet && headValue.getValue().isPresent()) {
+            // 1.12 or lower
+            // Copypasted from https://www.spigotmc.org/threads/how-to-create-heads-with-custom-base64-texture.352562/
+            GameProfile profile = new GameProfile(UUID.randomUUID(), "");
+            profile.getProperties().put("textures", new Property("textures", headValue.getValue().get()));
+            Field profileField = null;
+            try {
+                profileField = skullMeta.getClass().getDeclaredField("profile");
+                profileField.setAccessible(true);
+                profileField.set(skullMeta, profile);
+            } catch (IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException e) {
+                e.printStackTrace();
+            }
         }
     }
 
     @Override
     public void loadFromItemMeta(@NotNull FeatureForItemArgs args) {
 
-        if (!SCore.is1v12Less()) {
-
-            SkullMeta meta = (SkullMeta) args.getMeta();
-            if (SCore.is1v18Plus()) {
-                if (meta.getOwnerProfile() != null) {
-                    //SsomarDev.testMsg("HeadFeatures loadFromItemMeta: the owner profile " + meta.getOwnerProfile(), true);
-                    String url = meta.getOwnerProfile().getTextures().getSkin().toString();
-                    //SsomarDev.testMsg("HeadFeatures loadFromItemMeta: the url " + url, true);
-                    headValue.setValue(Optional.of(HeadBuilder118.getBase64FromUrl(url)));
-                }
-            } else {
-                SkullMeta itemMeta = (SkullMeta) meta;
-
-                //GameProfile profile = getGameProfile(headValue);
-                Field profileField = null;
-                try {
-                    profileField = itemMeta.getClass().getDeclaredField("profile");
-                } catch (NoSuchFieldException e1) {
-                    e1.printStackTrace();
-                } catch (SecurityException e1) {
-                    e1.printStackTrace();
-                }
-                profileField.setAccessible(true);
-                try {
-                    GameProfile profile = (GameProfile) profileField.get(itemMeta);
-                    for (Property p : profile.getProperties().get("textures")) {
-                        getHeadValue().setValue(Optional.of(p.getValue()));
-                        break;
-                    }
-                } catch (IllegalArgumentException | IllegalAccessException | NoSuchMethodError ignored) {}
+        SkullMeta meta = (SkullMeta) args.getMeta();
+        if (SCore.is1v18Plus()) {
+            if (meta.getOwnerProfile() != null) {
+                //SsomarDev.testMsg("HeadFeatures loadFromItemMeta: the owner profile " + meta.getOwnerProfile(), true);
+                String url = meta.getOwnerProfile().getTextures().getSkin().toString();
+                //SsomarDev.testMsg("HeadFeatures loadFromItemMeta: the url " + url, true);
+                headValue.setValue(Optional.of(HeadBuilder118.getBase64FromUrl(url)));
             }
+        } else {
+            // 1.17 or lower: read the texture straight from the meta's GameProfile
+            //GameProfile profile = getGameProfile(headValue);
+            Field profileField = null;
+            try {
+                profileField = meta.getClass().getDeclaredField("profile");
+            } catch (NoSuchFieldException e1) {
+                e1.printStackTrace();
+            } catch (SecurityException e1) {
+                e1.printStackTrace();
+            }
+            profileField.setAccessible(true);
+            try {
+                GameProfile profile = (GameProfile) profileField.get(meta);
+                if (profile == null) return;
+                for (Property p : profile.getProperties().get("textures")) {
+                    getHeadValue().setValue(Optional.of(p.getValue()));
+                    break;
+                }
+            } catch (IllegalArgumentException | IllegalAccessException | NoSuchMethodError ignored) {}
         }
     }
 
