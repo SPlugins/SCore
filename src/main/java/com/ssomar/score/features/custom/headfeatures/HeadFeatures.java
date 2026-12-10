@@ -27,6 +27,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -39,6 +40,9 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
     private UncoloredStringFeature headValue;
     private UncoloredStringFeature headDBID;
 
+    /**
+     * Creates the head feature group (headValue + headDBID) under the given parent.
+     */
     public HeadFeatures(FeatureParentInterface parent) {
         super(parent, FeatureSettingsSCore.headFeatures);
         reset();
@@ -59,91 +63,6 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
         return errors;
     }
 
-    private ItemStack getHeadOrSub(Material or) {
-        if (headDBID.getValue().isPresent()) {
-            if (SCore.hasHeadDatabase) {
-                ItemStack item = HeadDatabase.getInstance().getHead(headDBID.getValue().get());
-                if (item != null) return item;
-                else {
-                    SCore.plugin.getLogger().severe(" Error when creating the Head: " + headDBID.getValue().get() + " invalid head database id ! (" + headDBID.getValue().get() + ")");
-                    SCore.plugin.getLogger().severe(" If you use HeadDB, be sure that the plugin has finish to fetch all the custom head (generally it takes 20-30 seconds after the start of the server) !");
-                }
-            }
-            if (SCore.hasHeadDB) {
-                try {
-                    ItemStack item = HeadDB.getHead(Integer.valueOf(headDBID.getValue().get()));
-                    if (item != null) return item;
-                    else {
-                        SCore.plugin.getLogger().severe(" Error when creating the Head: " + headDBID.getValue().get() + " invalid head database id ! (" + headDBID.getValue().get() + ")");
-                        SCore.plugin.getLogger().severe(" If you use HeadDD, be sure that the plugin has finish to fetch all the custom head (generally it takes 20-30 seconds after the start of the server) !");
-                    }
-                } catch (Exception ignored) {
-                    SCore.plugin.getLogger().severe(" Error when creating the Head: " + headDBID.getValue().get() + " invalid head database id ! (" + headDBID.getValue().get() + ")");
-                    SCore.plugin.getLogger().severe(" If you use HeadDB, be sure that the plugin has finish to fetch all the custom head (generally it takes 20-30 seconds after the start of the server) !");
-                }
-            }
-        } else if (headValue.getValue().isPresent() && !SCore.is1v12Less()) {
-            ItemStack newHead = new ItemStack(Material.PLAYER_HEAD);
-            SkullMeta itemMeta = (SkullMeta) newHead.getItemMeta();
-
-            if (SCore.is1v18Plus()) {
-                try {
-                    newHead = HeadBuilder118.getHead(HeadBuilder118.getUrlFromBase64(headValue.getValue().get()).toString());
-                } catch (Exception e) {
-                    SCore.plugin.getLogger().severe("Error when creating the Head with headValue: " + headValue.getValue().get() + " - " + e.getMessage());
-                }
-            } else {
-                GameProfile profile = getGameProfile(this.headValue.getValue().get());
-                Field profileField = null;
-                try {
-                    profileField = itemMeta.getClass().getDeclaredField("profile");
-                } catch (NoSuchFieldException e1) {
-                    e1.printStackTrace();
-                } catch (SecurityException e1) {
-                    e1.printStackTrace();
-                }
-                profileField.setAccessible(true);
-                try {
-                    profileField.set(itemMeta, profile);
-                } catch (IllegalArgumentException e) {
-                    e.printStackTrace();
-                } catch (IllegalAccessException e) {
-                    e.printStackTrace();
-                }
-                newHead.setItemMeta((ItemMeta) itemMeta);
-            }
-            return newHead;
-        }
-
-        return new ItemStack(or);
-    }
-
-    public ItemStack getHeadOr(Material or) {
-        ItemStack item = getHeadOrSub(or);
-
-        if(item.getType() == or || headDBID.getValue().isPresent()) return item;
-
-        /*DONT DELETE THIS
-         *  the method help to serialize the item if the material is player_head
-         *  if you delete this method, player_head with custom headValue won't be give for isDisabledStack true
-         */
-        Inventory inv = Bukkit.createInventory(null, 18);
-        inv.addItem(item);
-        for (ItemStack it : inv.getContents()) {
-            if (it == null) continue;
-            else {
-                return it;
-            }
-        }
-        return item;
-    }
-
-    public GameProfile getGameProfile(String input) {
-        GameProfile profile = new GameProfile(UUID.fromString("b33183ad-e9c0-4d48-8eea-f8c9358d3568"), "test");
-        profile.getProperties().put("textures", new Property("textures", input));
-        return profile;
-    }
-
     @Override
     public void save(ConfigurationSection config) {
         headValue.save(config);
@@ -160,9 +79,7 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
         String[] finalDescription = new String[getEditorDescription().length + 3];
         System.arraycopy(getEditorDescription(), 0, finalDescription, 0, getEditorDescription().length);
         finalDescription[finalDescription.length - 3] = GUI.CLICK_HERE_TO_CHANGE;
-        if (SCore.is1v12Less())
-            finalDescription[finalDescription.length - 2] = "&7Head value: &c&lNot for 1.12 or lower";
-        else if (headValue.getValue().isPresent())
+        if (headValue.getValue().isPresent())
             finalDescription[finalDescription.length - 2] = "&7Head value: &a&l✔";
         else
             finalDescription[finalDescription.length - 2] = "&7Head value: &c&l✘";
@@ -192,9 +109,7 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
     @Override
     public List<FeatureInterface> getFeatures() {
         List<FeatureInterface> features = new ArrayList<>();
-        if (!SCore.is1v12Less()) {
-            features.add(headValue);
-        }
+        features.add(headValue);
         features.add(headDBID);
         return features;
     }
@@ -295,8 +210,7 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
                 }
             }
         }
-        if (!headAlreadySet && headValue.getValue().isPresent() && !SCore.is1v12Less()) {
-
+        if (!headAlreadySet && headValue.getValue().isPresent()) {
             if (SCore.is1v18Plus()) {
                 try {
                     HeadBuilder118.modifyMeta(skullMeta, HeadBuilder118.getUrlFromBase64(headValue.getValue().get()).toString());
@@ -304,24 +218,7 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
                     e.printStackTrace();
                 }
             } else {
-                GameProfile profile = getGameProfile(this.headValue.getValue().get());
-                Field profileField = null;
-                try {
-                    profileField = meta.getClass().getDeclaredField("profile");
-                } catch (NoSuchFieldException e1) {
-                    e1.printStackTrace();
-                } catch (SecurityException e1) {
-                    e1.printStackTrace();
-                }
-                profileField.setAccessible(true);
-                try {
-                    profileField.set(meta, profile);
-                } catch (IllegalArgumentException e) {
-                    e.printStackTrace();
-                } catch (IllegalAccessException e) {
-                    e.printStackTrace();
-                }
-
+                setTexturedGameProfile(skullMeta, headValue.getValue().get());
             }
         }
     }
@@ -329,42 +226,177 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
     @Override
     public void loadFromItemMeta(@NotNull FeatureForItemArgs args) {
 
-        if (!SCore.is1v12Less()) {
-
-            SkullMeta meta = (SkullMeta) args.getMeta();
-            if (SCore.is1v18Plus()) {
-                if (meta.getOwnerProfile() != null) {
-                    //SsomarDev.testMsg("HeadFeatures loadFromItemMeta: the owner profile " + meta.getOwnerProfile(), true);
-                    String url = meta.getOwnerProfile().getTextures().getSkin().toString();
-                    //SsomarDev.testMsg("HeadFeatures loadFromItemMeta: the url " + url, true);
-                    headValue.setValue(Optional.of(HeadBuilder118.getBase64FromUrl(url)));
-                }
-            } else {
-                SkullMeta itemMeta = (SkullMeta) meta;
-
-                //GameProfile profile = getGameProfile(headValue);
-                Field profileField = null;
-                try {
-                    profileField = itemMeta.getClass().getDeclaredField("profile");
-                } catch (NoSuchFieldException e1) {
-                    e1.printStackTrace();
-                } catch (SecurityException e1) {
-                    e1.printStackTrace();
-                }
-                profileField.setAccessible(true);
-                try {
-                    GameProfile profile = (GameProfile) profileField.get(itemMeta);
-                    for (Property p : profile.getProperties().get("textures")) {
-                        getHeadValue().setValue(Optional.of(p.getValue()));
-                        break;
-                    }
-                } catch (IllegalArgumentException | IllegalAccessException | NoSuchMethodError ignored) {}
+        SkullMeta meta = (SkullMeta) args.getMeta();
+        if (SCore.is1v18Plus()) {
+            if (meta.getOwnerProfile() != null) {
+                //SsomarDev.testMsg("HeadFeatures loadFromItemMeta: the owner profile " + meta.getOwnerProfile(), true);
+                String url = meta.getOwnerProfile().getTextures().getSkin().toString();
+                //SsomarDev.testMsg("HeadFeatures loadFromItemMeta: the url " + url, true);
+                headValue.setValue(Optional.of(HeadBuilder118.getBase64FromUrl(url)));
             }
+        } else {
+            // 1.17 or lower: read the texture straight from the meta's GameProfile
+            Field profileField = null;
+            try {
+                profileField = meta.getClass().getDeclaredField("profile");
+            } catch (NoSuchFieldException e1) {
+                e1.printStackTrace();
+            } catch (SecurityException e1) {
+                e1.printStackTrace();
+            }
+            profileField.setAccessible(true);
+            try {
+                GameProfile profile = (GameProfile) profileField.get(meta);
+                if (profile == null) return;
+                for (Property p : profile.getProperties().get("textures")) {
+                    getHeadValue().setValue(Optional.of(p.getValue()));
+                    break;
+                }
+            } catch (IllegalArgumentException | IllegalAccessException | NoSuchMethodError ignored) {}
         }
     }
 
     @Override
     public ResetSetting getResetSetting() {
         return ResetSetting.HEAD;
+    }
+
+
+    /**
+     * Builds the raw head item from headDBID (HeadDatabase/HeadDB) or headValue (base64 texture),
+     * falling back to a plain item of {@code or}. Use {@link #getHeadOr(Material)} instead.
+     */
+    private ItemStack getHeadOrSub(Material or) {
+        if (headDBID.getValue().isPresent()) {
+            if (SCore.hasHeadDatabase) {
+                ItemStack item = HeadDatabase.getInstance().getHead(headDBID.getValue().get());
+                if (item != null) return item;
+                else {
+                    SCore.plugin.getLogger().severe(" Error when creating the Head: " + headDBID.getValue().get() + " invalid head database id ! (" + headDBID.getValue().get() + ")");
+                    SCore.plugin.getLogger().severe(" If you use HeadDB, be sure that the plugin has finish to fetch all the custom head (generally it takes 20-30 seconds after the start of the server) !");
+                }
+            }
+            if (SCore.hasHeadDB) {
+                try {
+                    ItemStack item = HeadDB.getHead(Integer.valueOf(headDBID.getValue().get()));
+                    if (item != null) return item;
+                    else {
+                        SCore.plugin.getLogger().severe(" Error when creating the Head: " + headDBID.getValue().get() + " invalid head database id ! (" + headDBID.getValue().get() + ")");
+                        SCore.plugin.getLogger().severe(" If you use HeadDD, be sure that the plugin has finish to fetch all the custom head (generally it takes 20-30 seconds after the start of the server) !");
+                    }
+                } catch (Exception ignored) {
+                    SCore.plugin.getLogger().severe(" Error when creating the Head: " + headDBID.getValue().get() + " invalid head database id ! (" + headDBID.getValue().get() + ")");
+                    SCore.plugin.getLogger().severe(" If you use HeadDB, be sure that the plugin has finish to fetch all the custom head (generally it takes 20-30 seconds after the start of the server) !");
+                }
+            }
+        } else if (headValue.getValue().isPresent()) {
+            return createHeadFromValue(headValue.getValue().get());
+        }
+
+        return new ItemStack(or);
+    }
+
+    /**
+     * Creates a new ItemStack of the correct head material for the server version (PLAYER_HEAD on 1.13+, SKULL_ITEM on 1.12-).
+     * <br/><br/>
+     * The reason why in lower versions, the material is SKULL_ITEM with durability 3, is because in those versions, the player head
+     * is represented by SKULL_ITEM with a specific durability value (3).<br/>
+     * @return an untextured player head item (SKULL_ITEM with durability 3 on 1.12-)
+     */
+    private static ItemStack createCorrectHeadItemStack() {
+        if (SCore.is1v13Plus()) {
+            return new ItemStack(Material.PLAYER_HEAD);
+        } else {
+            return new ItemStack(Material.getMaterial("SKULL_ITEM"), 1, (short) 3);
+        }
+    }
+
+    /**
+     * Creates a dummy GameProfile carrying the given base64 texture, used to skin heads on pre-1.18 servers.
+     * <br/><br/>
+     * The UUID is derived from the texture value because the client caches head skins per GameProfile (UUID + name):
+     * <ul>
+     *     <li>same texture value = same UUID, so copies of the same head still stack</li>
+     *     <li>different texture value = different UUID, so heads don't show each other's skin
+     *     (which happened when every head shared one fixed UUID)</li>
+     * </ul>
+     */
+    private static GameProfile getGameProfile(String input) {
+        UUID uuid = UUID.nameUUIDFromBytes(input.getBytes(StandardCharsets.UTF_8));
+        GameProfile profile = new GameProfile(uuid, "test");
+        profile.getProperties().put("textures", new Property("textures", input));
+        return profile;
+    }
+
+    /**
+     * Puts a new GameProfile carrying the given base64 texture on the skull meta (through its "profile" field),
+     * used to skin heads on pre-1.18 servers.
+     */
+    private static void setTexturedGameProfile(ItemMeta itemMeta, String value) {
+        GameProfile profile = getGameProfile(value);
+        try {
+            Field profileField = itemMeta.getClass().getDeclaredField("profile");
+            profileField.setAccessible(true);
+            profileField.set(itemMeta, profile);
+        } catch (IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Creates a new head item with the given base64 texture value, using HeadBuilder118 on 1.18+
+     * and reflection on the "profile" field below that.
+     */
+    private ItemStack createHeadFromValue(String value) {
+        ItemStack newHead = createCorrectHeadItemStack();
+        SkullMeta itemMeta = (SkullMeta) newHead.getItemMeta();
+
+        if (SCore.is1v18Plus()) {
+            try {
+                newHead = HeadBuilder118.getHead(HeadBuilder118.getUrlFromBase64(value).toString());
+            } catch (Exception e) {
+                SCore.plugin.getLogger().severe("Error when creating the Head with headValue: " + value + " - " + e.getMessage());
+            }
+        } else {
+            setTexturedGameProfile(itemMeta, value);
+            newHead.setItemMeta(itemMeta);
+        }
+        return newHead;
+    }
+
+    /**
+     * Gives the custom head, or else a plain item of the fallback material {@code or}.
+     * <ul>
+     *     <li>head DB ID set: the head from HeadDatabase / HeadDB</li>
+     *     <li>head value set: a new head with that texture</li>
+     *     <li>neither: {@code new ItemStack(or)}</li>
+     * </ul>
+     * Custom-texture heads are put into a temporary inventory and taken back out, which turns them into a proper
+     * server-side item so their texture is saved correctly when the item is given.
+     * <p>
+     * Used to build ExecutableItems (fallback = the configured material), the editor icon, projectile visuals, and as
+     * a "does this have a head?" check ({@code getHeadOr(Material.STONE)} returns STONE when no head is set).
+     *
+     * @param or the material to use when no head is set
+     * @return the head item, or a plain item of {@code or}
+     */
+    public ItemStack getHeadOr(Material or) {
+        ItemStack item = getHeadOrSub(or);
+
+        if(item.getType() == or || headDBID.getValue().isPresent()) return item;
+
+        /*DONT DELETE THIS
+         *  the method help to serialize the item if the material is player_head
+         *  if you delete this method, player_head with custom headValue won't be give for isDisabledStack true
+         */
+        Inventory inv = Bukkit.createInventory(null, 18);
+        inv.addItem(item);
+        for (ItemStack it : inv.getContents()) {
+            if (it == null) continue;
+            else {
+                return it;
+            }
+        }
+        return item;
     }
 }

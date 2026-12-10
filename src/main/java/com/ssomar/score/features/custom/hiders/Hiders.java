@@ -363,46 +363,22 @@ public class Hiders extends FeatureWithHisOwnEditor<Hiders, Hiders, GenericFeatu
 
     }
 
-    /* 26.4+ only: split_lines of the tooltip_display data component. SCore is built against the 26.3 API, which has no
-     * TooltipDisplay#splitLines, so it is read and written by reflection. Items without the option are not touched (the client
-     * default is to split), and an item that has split_lines: false while the option is off gets it back to true. */
+    /* 26.4+ only: split_lines of the tooltip_display data component. The Paper logic lives in HidersPaper so this class
+     * still loads on servers without the data-component API (1.8.8 etc.) - don't reference io.papermc classes here. */
     @Override
     public void applyOnItem(@NotNull FeatureForItemArgs args) {
         if (!SCore.is26v4Plus() || !SCore.isPaperOrFork()) return;
         org.bukkit.inventory.ItemStack item = args.getItem();
         if (item == null) return;
-        try {
-            io.papermc.paper.datacomponent.item.TooltipDisplay current = item.hasData(io.papermc.paper.datacomponent.DataComponentTypes.TOOLTIP_DISPLAY)
-                    ? item.getData(io.papermc.paper.datacomponent.DataComponentTypes.TOOLTIP_DISPLAY) : null;
-            boolean keep = keepLongLoreLines.getValue();
-            boolean currentlyKept = current != null && !splitLines(current);
-            if (keep == currentlyKept) return;
-            io.papermc.paper.datacomponent.item.TooltipDisplay.Builder builder = io.papermc.paper.datacomponent.item.TooltipDisplay.tooltipDisplay();
-            if (current != null) builder.hideTooltip(current.hideTooltip()).hiddenComponents(current.hiddenComponents());
-            java.lang.reflect.Method m = builder.getClass().getMethod("splitLines", boolean.class);
-            m.setAccessible(true);
-            m.invoke(builder, !keep);
-            item.setData(io.papermc.paper.datacomponent.DataComponentTypes.TOOLTIP_DISPLAY, builder.build());
-        } catch (Throwable ignored) {
-            // API without split_lines: nothing to do
-        }
+        HidersPaper.applyKeepLongLoreLines(item, keepLongLoreLines.getValue());
     }
 
     @Override
     public void loadFromItem(@NotNull FeatureForItemArgs args) {
         if (!SCore.is26v4Plus() || !SCore.isPaperOrFork()) return;
         org.bukkit.inventory.ItemStack item = args.getItem();
-        if (item == null || !item.hasData(io.papermc.paper.datacomponent.DataComponentTypes.TOOLTIP_DISPLAY)) return;
-        try {
-            if (!splitLines(item.getData(io.papermc.paper.datacomponent.DataComponentTypes.TOOLTIP_DISPLAY))) keepLongLoreLines.setValue(true);
-        } catch (Throwable ignored) {
-        }
-    }
-
-    private static boolean splitLines(io.papermc.paper.datacomponent.item.TooltipDisplay display) throws Exception {
-        java.lang.reflect.Method m = display.getClass().getMethod("splitLines");
-        m.setAccessible(true);
-        return (Boolean) m.invoke(display);
+        if (item == null) return;
+        if (HidersPaper.isKeepingLongLoreLines(item)) keepLongLoreLines.setValue(true);
     }
 
     @Override
