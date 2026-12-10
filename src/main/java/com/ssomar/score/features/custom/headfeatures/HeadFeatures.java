@@ -313,6 +313,13 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
 
     /**
      * Creates a dummy GameProfile carrying the given base64 texture, used to skin heads on pre-1.18 servers.
+     * <br/><br/>
+     * The UUID is derived from the texture value because the client caches head skins per GameProfile (UUID + name):
+     * <ul>
+     *     <li>same texture value = same UUID, so copies of the same head still stack</li>
+     *     <li>different texture value = different UUID, so heads don't show each other's skin
+     *     (which happened when every head shared one fixed UUID)</li>
+     * </ul>
      */
     private static GameProfile getGameProfile(String input) {
         UUID uuid = UUID.nameUUIDFromBytes(input.getBytes(StandardCharsets.UTF_8));
