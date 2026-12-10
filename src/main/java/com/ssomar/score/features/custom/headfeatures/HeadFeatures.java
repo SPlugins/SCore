@@ -297,6 +297,9 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
 
     /**
      * Creates a new ItemStack of the correct head material for the server version (PLAYER_HEAD on 1.13+, SKULL_ITEM on 1.12-).
+     * <br/><br/>
+     * The reason why in lower versions, the material is SKULL_ITEM with durability 3, is because in those versions, the player head
+     * is represented by SKULL_ITEM with a specific durability value (3).<br/>
      * @return an untextured player head item (SKULL_ITEM with durability 3 on 1.12-)
      */
     private static ItemStack createCorrectHeadItemStack() {
@@ -353,8 +356,20 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
     }
 
     /**
-     * Returns the configured custom head item, or a plain item of {@code or} if no head is set.
-     * Custom-texture heads are passed through an inventory so they serialize correctly.
+     * Gives the custom head, or else a plain item of the fallback material {@code or}.
+     * <ul>
+     *     <li>head DB ID set: the head from HeadDatabase / HeadDB</li>
+     *     <li>head value set: a new head with that texture</li>
+     *     <li>neither: {@code new ItemStack(or)}</li>
+     * </ul>
+     * Custom-texture heads are put into a temporary inventory and taken back out, which turns them into a proper
+     * server-side item so their texture is saved correctly when the item is given.
+     * <p>
+     * Used to build ExecutableItems (fallback = the configured material), the editor icon, projectile visuals, and as
+     * a "does this have a head?" check ({@code getHeadOr(Material.STONE)} returns STONE when no head is set).
+     *
+     * @param or the material to use when no head is set
+     * @return the head item, or a plain item of {@code or}
      */
     public ItemStack getHeadOr(Material or) {
         ItemStack item = getHeadOrSub(or);
