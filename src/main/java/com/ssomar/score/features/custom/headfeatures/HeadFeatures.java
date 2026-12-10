@@ -27,6 +27,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -314,7 +315,8 @@ public class HeadFeatures extends FeatureWithHisOwnEditor<HeadFeatures, HeadFeat
      * Creates a dummy GameProfile carrying the given base64 texture, used to skin heads on pre-1.18 servers.
      */
     private static GameProfile getGameProfile(String input) {
-        GameProfile profile = new GameProfile(UUID.fromString("b33183ad-e9c0-4d48-8eea-f8c9358d3568"), "test");
+        UUID uuid = UUID.nameUUIDFromBytes(input.getBytes(StandardCharsets.UTF_8));
+        GameProfile profile = new GameProfile(uuid, "test");
         profile.getProperties().put("textures", new Property("textures", input));
         return profile;
     }
