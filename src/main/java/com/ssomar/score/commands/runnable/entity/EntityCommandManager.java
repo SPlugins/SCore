@@ -5,6 +5,7 @@ import com.ssomar.score.commands.runnable.CommandManager;
 import com.ssomar.score.commands.runnable.SCommand;
 import com.ssomar.score.commands.runnable.entity.commands.*;
 import com.ssomar.score.commands.runnable.mixed_player_entity.MixedCommandsManager;
+import com.ssomar.score.commands.runnable.player.commands.CustomTrigger;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +38,7 @@ public class EntityCommandManager extends CommandManager<SCommand> {
         commands.add(new If());
         commands.add(new Hide());
         commands.add(new Show());
+        commands.add(new CustomTrigger());
         if(SCore.is1v16Plus()){
             commands.add(new Awareness());
         }

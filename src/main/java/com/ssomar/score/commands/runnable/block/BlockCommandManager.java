@@ -2,18 +2,20 @@ package com.ssomar.score.commands.runnable.block;
 
 import com.ssomar.score.SCore;
 import com.ssomar.score.commands.runnable.CommandManager;
+import com.ssomar.score.commands.runnable.SCommand;
 import com.ssomar.score.commands.runnable.block.commands.*;
 import com.ssomar.score.commands.runnable.block.commands.settempblock.SetTempBlock;
+import com.ssomar.score.commands.runnable.player.commands.CustomTrigger;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class BlockCommandManager extends CommandManager<BlockCommand> {
+public class BlockCommandManager extends CommandManager<SCommand> {
 
     private static BlockCommandManager instance;
 
     public BlockCommandManager() {
-        List<BlockCommand> references = new ArrayList<>();
+        List<SCommand> references = new ArrayList<>();
         references.add(new ApplyBoneMeal());
         references.add(new ContentClear());
         references.add(new ContentAdd());
@@ -63,6 +65,7 @@ public class BlockCommandManager extends CommandManager<BlockCommand> {
         references.add(new Nearest());
         references.add(new MobNearest());
         references.add(new If());
+        references.add(new CustomTrigger());
 
         /* Sort by priority */
         references.sort((c1, c2) -> {

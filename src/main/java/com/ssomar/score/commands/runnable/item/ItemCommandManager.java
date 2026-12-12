@@ -4,6 +4,7 @@ import com.ssomar.score.SCore;
 import com.ssomar.score.commands.runnable.CommandManager;
 import com.ssomar.score.commands.runnable.SCommand;
 import com.ssomar.score.commands.runnable.item.commands.*;
+import com.ssomar.score.commands.runnable.player.commands.CustomTrigger;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +42,7 @@ public class ItemCommandManager extends CommandManager<SCommand> {
         }
         commands.add(new AddItemNBT());
         commands.add(new If());
+        commands.add(new CustomTrigger());
 
         /* Sort by priority */
         commands.sort((c1, c2) -> {
