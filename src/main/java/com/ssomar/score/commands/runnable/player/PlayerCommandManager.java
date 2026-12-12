@@ -112,6 +112,7 @@ public class PlayerCommandManager extends CommandManager<SCommand> {
             commands.add(new FireworkBoost());
         commands.add(new MoveItem());
         commands.add(new AddItemNBT());
+        commands.add(new CustomTrigger());
 
         /* Sort by priority */
         commands.sort((c1, c2) -> {
