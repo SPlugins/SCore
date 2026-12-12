@@ -31,13 +31,13 @@ import java.util.*;
 public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCommand, BlockSCommand, ItemSCommand {
 
     public CustomTrigger() {
-        CommandSetting triggerName = new CommandSetting("triggerName", -1, String.class, "");
+        CommandSetting trigger = new CommandSetting("trigger", -1, String.class, "");
         CommandSetting plugin = new CommandSetting("plugin", -1, String.class, "");
         CommandSetting player = new CommandSetting("player", -1, String.class, "");
         CommandSetting slot = new CommandSetting("slot", -1, Integer.class, -1);
         CommandSetting block = new CommandSetting("block", -1, String.class, "");
         List<CommandSetting> settings = getSettings();
-        settings.add(triggerName);
+        settings.add(trigger);
         settings.add(plugin);
         settings.add(player);
         settings.add(slot);
@@ -54,7 +54,7 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
 
     @Override
     public String getTemplate() {
-        return "CUSTOM_TRIGGER triggerName:myTriggerName plugin:EI player:myPlayer slot:3 block:world,12,-23,56";
+        return "CUSTOM_TRIGGER trigger:myTriggerName plugin:EI player:myPlayer slot:3 block:world,12,-23,56";
     }
 
     @Override
@@ -154,7 +154,7 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
      * This method is used to run ExecutableItem's custom triggers. Copypasted from ExecutableItem's run-custom-trigger logic with some parts such as argument extractors excluded
      */
     private void runEITask(SCommandToExec sCommandToExec, Player launcher) {
-        List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("triggerName")).split(","));
+        List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("trigger")).split(","));
         Optional<Player> player1 = Optional.ofNullable(resolvePlayerObject(launcher, (String) sCommandToExec.getSettingValue("player")));
         Optional<Integer> slot = Optional.of((int) sCommandToExec.getSettingValue("slot"));
 
@@ -223,7 +223,7 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
      * This method is used to run ExecutableBlock's custom triggers. Copypasted from ExecutableBlock's run-custom-trigger logic with some parts such as argument extractors excluded
      */
     private void runEBTask(SCommandToExec sCommandToExec, Block block) {
-        List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("triggerName")).split(","));
+        List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("trigger")).split(","));
         Optional<Location> loc = resolveBlockLocation(block, (String) sCommandToExec.getSettingValue("block"));
 
         Map<String, String> otherArgs = new HashMap<>();
@@ -247,7 +247,7 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
     }
 
     private void runEETask(SCommandToExec sCommandToExec) {
-        List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("triggerName")).split(","));
+        List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("trigger")).split(","));
         Map<String, String> otherArgs = new HashMap<>();
         otherArgs.put("%all_args%", String.valueOf(sCommandToExec.getOtherArgs()));
         for (int i = 0; i < sCommandToExec.getOtherArgs().size(); i++) {
