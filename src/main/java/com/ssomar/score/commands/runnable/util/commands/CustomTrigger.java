@@ -1,17 +1,22 @@
-package com.ssomar.score.commands.runnable.player.commands;
+package com.ssomar.score.commands.runnable.util.commands;
 
 import com.ssomar.executableblocks.executableblocks.placedblocks.ExecutableBlocksPlacedManager;
+import com.ssomar.executableevents.executableevents.ExecutableEvent;
+import com.ssomar.executableevents.executableevents.manager.ExecutableEventsManager;
 import com.ssomar.executableitems.listeners.EventsManager;
 import com.ssomar.score.SCore;
 import com.ssomar.score.SsomarDev;
 import com.ssomar.score.api.executableblocks.config.placed.ExecutableBlockPlacedInterface;
+import com.ssomar.score.commands.runnable.ActionInfo;
 import com.ssomar.score.commands.runnable.CommandSetting;
 import com.ssomar.score.commands.runnable.SCommand;
 import com.ssomar.score.commands.runnable.SCommandToExec;
 import com.ssomar.score.commands.runnable.block.BlockSCommand;
+import com.ssomar.score.commands.runnable.console.ConsoleSCommand;
 import com.ssomar.score.commands.runnable.entity.EntitySCommand;
 import com.ssomar.score.commands.runnable.item.ItemSCommand;
 import com.ssomar.score.commands.runnable.player.PlayerSCommand;
+import com.ssomar.score.features.custom.activators.activator.SActivator;
 import com.ssomar.score.sobject.sactivator.EventInfo;
 import com.ssomar.score.sobject.sactivator.OptionGlobal;
 import com.ssomar.score.usedapi.AllWorldManager;
@@ -28,20 +33,26 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCommand, BlockSCommand, ItemSCommand {
+/**
+ * Custom Command version of ExecutableItems', ExecutableBlocks' and ExecutableEvents' custom triggers. This command is
+ * used to trigger custom triggers from other plugins (ex: ExecutableItems, ExecutableBlocks, ExecutableEvents).
+ */
+public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCommand, BlockSCommand, ItemSCommand, ConsoleSCommand {
 
     public CustomTrigger() {
         CommandSetting trigger = new CommandSetting("trigger", -1, String.class, "");
         CommandSetting plugin = new CommandSetting("plugin", -1, String.class, "");
         CommandSetting player = new CommandSetting("player", -1, String.class, "");
-        CommandSetting slot = new CommandSetting("slot", -1, Integer.class, -1);
+        CommandSetting slot = new CommandSetting("slot", -1, String.class, "");
         CommandSetting block = new CommandSetting("block", -1, String.class, "");
+        CommandSetting event = new CommandSetting("event", -1, String.class, "");
         List<CommandSetting> settings = getSettings();
         settings.add(trigger);
         settings.add(plugin);
         settings.add(player);
         settings.add(slot);
         settings.add(block);
+        settings.add(event);
         setNewSettingsMode(true);
     }
 
@@ -54,7 +65,7 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
 
     @Override
     public String getTemplate() {
-        return "CUSTOM_TRIGGER trigger:myTriggerName plugin:EI player:myPlayer slot:3 block:world,12,-23,56";
+        return "CUSTOM_TRIGGER trigger:myTriggerName plugin:EI player:myPlayer slot:3 block:world,12,-23,56 event:myEventId";
     }
 
     @Override
@@ -80,7 +91,7 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
      */
     @Override
     public void run(@Nullable Player launcher, Player receiver, SCommandToExec sCommandToExec) {
-        runCustomTrigger(sCommandToExec, receiver, null);
+        runCustomTrigger(sCommandToExec, launcher, null);
     }
 
     /**
@@ -113,6 +124,16 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
      */
     @Override
     public void run(@Nullable Player launcher, ItemStack item, SCommandToExec sCommandToExec) {
+        runCustomTrigger(sCommandToExec, launcher, null);
+    }
+
+    /**
+     * Run method via ConsoleCommands
+     * @param launcher may be null, console commands are mostly run by events without a player
+     * @param sCommandToExec
+     */
+    @Override
+    public void run(@Nullable Player launcher, SCommandToExec sCommandToExec) {
         runCustomTrigger(sCommandToExec, launcher, null);
     }
 
@@ -151,17 +172,37 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
     }
 
     /**
+     * Attempts to resolve the slot number through the <code>slot</code> arg of <code>CUSTOM_TRIGGER</code> first.
+     * <br/><br/>
+     * If the <code>slot</code> arg value is empty, it will use the slot of the ExecutableItem that executed the command. If the command was not
+     * executed by an ExecutableItem, it will return <code>-1</code>.
+     * @param actionInfo {@link ActionInfo} of the executed command
+     * @param passedSlot string value provided by <code>slot</code> arg of <code>CUSTOM_TRIGGER</code>
+     * @return the resolved slot number, where <code>-1</code> represents the slot of the player's held item
+     */
+    private int resolveSlotNumber(ActionInfo actionInfo, String passedSlot) {
+        // if passedSlot is not empty
+        if (!passedSlot.isEmpty()) return Integer.parseInt(passedSlot);
+
+        // if passedSlot is empty. Only ExecutableItems gives a real slot, ExecutableBlocks always sets 0
+        return actionInfo.getExecutableItem() != null ? actionInfo.getSlot() : -1;
+    }
+
+    /**
      * This method is used to run ExecutableItem's custom triggers. Copypasted from ExecutableItem's run-custom-trigger logic with some parts such as argument extractors excluded
      */
     private void runEITask(SCommandToExec sCommandToExec, Player launcher) {
         List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("trigger")).split(","));
         Optional<Player> player1 = Optional.ofNullable(resolvePlayerObject(launcher, (String) sCommandToExec.getSettingValue("player")));
-        Optional<Integer> slot = Optional.of((int) sCommandToExec.getSettingValue("slot"));
+        String slotStr = (String) sCommandToExec.getSettingValue("slot");
+
+        boolean runOnAllSlots = slotStr.equalsIgnoreCase("<all>");
+        boolean runForEveryPlayer = ((String) sCommandToExec.getSettingValue("player")).equalsIgnoreCase("<all>");
 
         Map<String, String> otherArgs = new HashMap<>();
 
         // setting up eInfo setPlchsolders
-        otherArgs.put("%all_args%", String.valueOf(sCommandToExec.getOtherArgs()));
+        otherArgs.put("%all_args%", String.join(" ", sCommandToExec.getOtherArgs()));
         for (int i = 0; i < sCommandToExec.getOtherArgs().size(); i++) {
             otherArgs.put("%arg" + i + "%", sCommandToExec.getOtherArgs().get(i));
         }
@@ -171,18 +212,22 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
         eInfo.setWhitelistActivatorsId(trigger);
         eInfo.setPlaceholders(otherArgs);
 
+        // run the custom trigger for the resolved player and slot
         if (player1.isPresent()) {
             eInfo.setPlayer(player1);
-            if (slot.isPresent()) {
-                int realSlot = slot.get();
-                ItemStack item = null;
-                if (realSlot == -1) {
-                    realSlot = player1.get().getInventory().getHeldItemSlot();
-                }
-                item = player1.get().getInventory().getItem(realSlot);
-                EventsManager.getInstance().activeOptionForPlayerForItemStack(player1.get(), item, realSlot, eInfo);
+            if (runOnAllSlots) {
+                EventsManager.getInstance().activeOption(eInfo);
+                return;
             }
-        } else EventsManager.getInstance().activeOptionAllPlayer(eInfo);
+            // the slot of the ExecutableItem that executed the command is only valid in the inventory of the launcher
+            boolean isAnotherPlayer = !player1.get().equals(launcher);
+            int realSlot = slotStr.isEmpty() && isAnotherPlayer ? -1 : resolveSlotNumber(sCommandToExec.getActionInfo(), slotStr);
+            if (realSlot == -1) realSlot = player1.get().getInventory().getHeldItemSlot();
+            ItemStack item = player1.get().getInventory().getItem(realSlot);
+            EventsManager.getInstance().activeOptionForPlayerForItemStack(player1.get(), item, realSlot, eInfo);
+        } else if (runForEveryPlayer) {
+            EventsManager.getInstance().activeOptionAllPlayer(eInfo);
+        }
     }
 
     /**
@@ -226,8 +271,10 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
         List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("trigger")).split(","));
         Optional<Location> loc = resolveBlockLocation(block, (String) sCommandToExec.getSettingValue("block"));
 
+        boolean runOnAllBlocks = ((String) sCommandToExec.getSettingValue("block")).equalsIgnoreCase("<all>");
+
         Map<String, String> otherArgs = new HashMap<>();
-        otherArgs.put("%all_args%", String.valueOf(sCommandToExec.getOtherArgs()));
+        otherArgs.put("%all_args%", String.join(" ", sCommandToExec.getOtherArgs()));
         for (int i = 0; i < sCommandToExec.getOtherArgs().size(); i++) {
             otherArgs.put("%arg" + i + "%", sCommandToExec.getOtherArgs().get(i));
         }
@@ -243,13 +290,19 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
             ExecutableBlockPlacedInterface eBP = eBPOpt.get();
             com.ssomar.executableblocks.events.EventsManager.getInstance().activeOption(eBP, eInfo);
         }
-        else com.ssomar.executableblocks.events.EventsManager.getInstance().activeOptionAllEBP(eInfo);
+        else if (runOnAllBlocks) {
+            com.ssomar.executableblocks.events.EventsManager.getInstance().activeOptionAllEBP(eInfo);
+        }
     }
 
+    /**
+     * This method is used to run ExecutableEvent's custom triggers. If the <code>event</code> arg value is empty or <code>&lt;all&gt;</code>, the trigger runs in all
+     * ExecutableEvents, otherwise only in the ExecutableEvent with that id.
+     */
     private void runEETask(SCommandToExec sCommandToExec) {
         List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("trigger")).split(","));
         Map<String, String> otherArgs = new HashMap<>();
-        otherArgs.put("%all_args%", String.valueOf(sCommandToExec.getOtherArgs()));
+        otherArgs.put("%all_args%", String.join(" ", sCommandToExec.getOtherArgs()));
         for (int i = 0; i < sCommandToExec.getOtherArgs().size(); i++) {
             otherArgs.put("%arg" + i + "%", sCommandToExec.getOtherArgs().get(i));
         }
@@ -257,6 +310,16 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
         eInfo.setOption(OptionGlobal.CUSTOM_TRIGGER);
         eInfo.setWhitelistActivatorsId(trigger);
         eInfo.setPlaceholders(otherArgs);
+
+        String eventId = (String) sCommandToExec.getSettingValue("event");
+        if (!eventId.isEmpty() && !eventId.equalsIgnoreCase("<all>")) {
+            Optional<ExecutableEvent> event = ExecutableEventsManager.getInstance().getExecutableEvent(eventId);
+            if (!event.isPresent()) return;
+            List<SActivator> activators = event.get().getActivators().getActivators(eInfo.getOption(), trigger, new ArrayList<>());
+            // an empty whitelist would mean "every ExecutableEvent"
+            if (activators.isEmpty()) return;
+            eInfo.setWhitelistActivators(activators);
+        }
 
         com.ssomar.executableevents.events.EventsManager.getInstance().activeOption(eInfo);
     }

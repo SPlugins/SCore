@@ -4,7 +4,7 @@ import com.ssomar.score.SCore;
 import com.ssomar.score.commands.runnable.CommandManager;
 import com.ssomar.score.commands.runnable.SCommand;
 import com.ssomar.score.commands.runnable.item.commands.*;
-import com.ssomar.score.commands.runnable.player.commands.CustomTrigger;
+import com.ssomar.score.commands.runnable.util.commands.CustomTrigger;
 
 import java.util.ArrayList;
 import java.util.List;

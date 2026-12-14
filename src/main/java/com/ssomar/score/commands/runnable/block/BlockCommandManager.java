@@ -5,7 +5,7 @@ import com.ssomar.score.commands.runnable.CommandManager;
 import com.ssomar.score.commands.runnable.SCommand;
 import com.ssomar.score.commands.runnable.block.commands.*;
 import com.ssomar.score.commands.runnable.block.commands.settempblock.SetTempBlock;
-import com.ssomar.score.commands.runnable.player.commands.CustomTrigger;
+import com.ssomar.score.commands.runnable.util.commands.CustomTrigger;
 
 import java.util.ArrayList;
 import java.util.List;

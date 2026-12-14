@@ -3,6 +3,7 @@ package com.ssomar.score.commands.runnable.player;
 import com.ssomar.score.SCore;
 import com.ssomar.score.commands.runnable.CommandManager;
 import com.ssomar.score.commands.runnable.SCommand;
+import com.ssomar.score.commands.runnable.util.commands.CustomTrigger;
 import com.ssomar.score.commands.runnable.mixed_player_entity.MixedCommandsManager;
 import com.ssomar.score.commands.runnable.player.commands.*;
 import com.ssomar.score.commands.runnable.player.commands.absorption.Absorption;
