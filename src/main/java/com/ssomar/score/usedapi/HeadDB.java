@@ -8,6 +8,8 @@ import org.bukkit.plugin.RegisteredServiceProvider;
 import java.util.Optional;
 
 /**
+ * Reference Repository: https://github.com/SilentDevelopment/HeadDB
+ * <br/><br/>
  * Hook for HeadDB 7+ (io.github.silentdevelopment.headdb).
  * The HeadDB API is built from Java records, which SCore (release 8) cannot compile against,
  * so the API is called through reflection. HeadDB 7 itself requires Java 25, so it is always available at runtime.

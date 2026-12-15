@@ -878,13 +878,6 @@
         </dependency>
 
         <dependency>
-            <groupId>io.github.silentdevelopment.headdb</groupId>
-            <artifactId>headdb-api</artifactId>
-            <version>7.0.0-rc.3</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <dependency>
             <groupId>com.dfsek.terra.tectonicdoc</groupId>
             <artifactId>Terra</artifactId>
             <version>6.2.2</version>
