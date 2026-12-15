@@ -189,7 +189,7 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
     }
 
     /**
-     * This method is used to run ExecutableItem's custom triggers. Copypasted from ExecutableItem's run-custom-trigger logic with some parts such as argument extractors excluded
+     * Runs ExecutableItems' custom triggers for the resolved player and slot, or with <code>&lt;all&gt;</code>, for all online players or all the activators' slots.
      */
     private void runEITask(SCommandToExec sCommandToExec, Player launcher) {
         List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("trigger")).split(","));
@@ -235,7 +235,7 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
      * first. If it fails (not formatted as <code>world,x,y,z</code> or the world cannot be found), it will return an empty {@link Optional}.
      * <br/><br/>
      * If the <code>block</code> arg value is empty, it will use the location of the Block provided by the custom command executor (ex: BlockCommands).
-     * Otherwise, it will use the block of the activator that ran the command: the ExecutableBlock itself, or the block an ExecutableItem or
+     * If there is no provided Block, it will use the block of the activator that ran the command: the ExecutableBlock itself, or the block an ExecutableItem or
      * ExecutableEvent activator interacted with. If the activator has no block, it will return an empty {@link Optional}.
      * @param providedBlock {@link Block} object provided by command executors (ex: BlockCommands)
      * @param actionInfo {@link ActionInfo} of the executed command, holding the location of the activator's block
@@ -276,7 +276,7 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
     }
 
     /**
-     * This method is used to run ExecutableBlock's custom triggers. Copypasted from ExecutableBlock's run-custom-trigger logic with some parts such as argument extractors excluded
+     * Runs ExecutableBlocks' custom triggers on the placed ExecutableBlock at the resolved location, or with <code>&lt;all&gt;</code>, on all placed ExecutableBlocks in loaded chunks.
      */
     private void runEBTask(SCommandToExec sCommandToExec, Block block) {
         List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("trigger")).split(","));
