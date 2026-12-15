@@ -3,6 +3,7 @@ package com.ssomar.score.commands.runnable.player;
 import com.ssomar.score.SCore;
 import com.ssomar.score.commands.runnable.CommandManager;
 import com.ssomar.score.commands.runnable.SCommand;
+import com.ssomar.score.commands.runnable.util.commands.CustomTrigger;
 import com.ssomar.score.commands.runnable.mixed_player_entity.MixedCommandsManager;
 import com.ssomar.score.commands.runnable.player.commands.*;
 import com.ssomar.score.commands.runnable.player.commands.absorption.Absorption;
@@ -112,6 +113,7 @@ public class PlayerCommandManager extends CommandManager<SCommand> {
             commands.add(new FireworkBoost());
         commands.add(new MoveItem());
         commands.add(new AddItemNBT());
+        commands.add(new CustomTrigger());
 
         /* Sort by priority */
         commands.sort((c1, c2) -> {

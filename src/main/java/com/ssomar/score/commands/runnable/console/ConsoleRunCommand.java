@@ -4,6 +4,10 @@ import com.ssomar.score.SCore;
 import com.ssomar.score.commands.runnable.ActionInfo;
 import com.ssomar.score.commands.runnable.RunCommand;
 import com.ssomar.score.commands.runnable.SCommandToExec;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+import java.util.UUID;
 
 public class ConsoleRunCommand extends RunCommand {
 
@@ -36,7 +40,14 @@ public class ConsoleRunCommand extends RunCommand {
 
     @Override
     public void runCommand(SCommandToExec sCommandToExec) {
-        // NOTHING HERE
+        ConsoleSCommand cCommand = (ConsoleSCommand) sCommandToExec.getSCommand();
+
+        Player launcher = null;
+        UUID launcherUUID = getaInfo().getLauncherUUID();
+        if (launcherUUID != null) launcher = Bukkit.getPlayer(launcherUUID);
+
+        sCommandToExec.setActionInfo(getaInfo());
+        cCommand.run(launcher, sCommandToExec);
     }
 
 
