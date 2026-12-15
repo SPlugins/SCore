@@ -182,7 +182,12 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
      */
     private int resolveSlotNumber(ActionInfo actionInfo, String passedSlot) {
         // if passedSlot is not empty
-        if (!passedSlot.isEmpty()) return Integer.parseInt(passedSlot);
+        try {
+            if (!passedSlot.isEmpty()) return Integer.parseInt(passedSlot);
+        } catch (NumberFormatException e) {
+            SCore.plugin.getLogger().info("Invalid slot number provided or comma found while executing CUSTOM_TRIGGER. Please double check your CUSTOM_TRIGGER custom command's slot arg.");
+            return -1;
+        }
 
         // if passedSlot is empty. Only ExecutableItems gives a real slot, ExecutableBlocks always sets 0
         return actionInfo.getExecutableItem() != null ? actionInfo.getSlot() : -1;
