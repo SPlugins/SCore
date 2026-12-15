@@ -235,11 +235,14 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
      * first. If it fails (not formatted as <code>world,x,y,z</code> or the world cannot be found), it will return an empty {@link Optional}.
      * <br/><br/>
      * If the <code>block</code> arg value is empty, it will use the location of the Block provided by the custom command executor (ex: BlockCommands).
+     * Otherwise, it will use the block of the activator that ran the command: the ExecutableBlock itself, or the block an ExecutableItem or
+     * ExecutableEvent activator interacted with. If the activator has no block, it will return an empty {@link Optional}.
      * @param providedBlock {@link Block} object provided by command executors (ex: BlockCommands)
+     * @param actionInfo {@link ActionInfo} of the executed command, holding the location of the activator's block
      * @param blockStr string value provided by <code>block</code> arg of <code>CUSTOM_TRIGGER</code>, formatted <code>world,x,y,z</code>
      * @return {@link Optional} containing the resolved {@link Location}, otherwise an empty {@link Optional}
      */
-    private Optional<Location> resolveBlockLocation(Block providedBlock, String blockStr) {
+    private Optional<Location> resolveBlockLocation(Block providedBlock, ActionInfo actionInfo, String blockStr) {
         if (!blockStr.isEmpty()) {
             try {
                 Optional<Location> loc = Optional.empty();
@@ -259,9 +262,17 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
                 SCore.plugin.getLogger().info("Invalid location details provided while executing CUSTOM_TRIGGER. Please double check your CUSTOM_TRIGGER custom command's block arg.");
                 return Optional.empty();
             }
-        } else {
-            return Optional.ofNullable(providedBlock).map(Block::getLocation);
         }
+
+        // if the block arg is empty, use the provided block from the command executor (ex: BlockCommands)
+        if (providedBlock != null) return Optional.of(providedBlock.getLocation());
+
+        // the block of the activator that ran the command: the EB itself, or the block an EI or EE activator interacted with.
+        // reachable if the command is not executed in block commands but the activator involves a block (ex: ExecutableItem's block activator, ExecutableEvent's block activator)
+        if (actionInfo.getBlockLocationWorld() == null) return Optional.empty();
+        World world = Bukkit.getWorld(actionInfo.getBlockLocationWorld());
+        if (world == null) return Optional.empty();
+        return Optional.of(new Location(world, actionInfo.getBlockLocationX(), actionInfo.getBlockLocationY(), actionInfo.getBlockLocationZ()));
     }
 
     /**
@@ -269,7 +280,7 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
      */
     private void runEBTask(SCommandToExec sCommandToExec, Block block) {
         List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("trigger")).split(","));
-        Optional<Location> loc = resolveBlockLocation(block, (String) sCommandToExec.getSettingValue("block"));
+        Optional<Location> loc = resolveBlockLocation(block, sCommandToExec.getActionInfo(), (String) sCommandToExec.getSettingValue("block"));
 
         boolean runOnAllBlocks = ((String) sCommandToExec.getSettingValue("block")).equalsIgnoreCase("<all>");
 
@@ -296,8 +307,8 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
     }
 
     /**
-     * This method is used to run ExecutableEvent's custom triggers. If the <code>event</code> arg value is empty or <code>&lt;all&gt;</code>, the trigger runs in all
-     * ExecutableEvents, otherwise only in the ExecutableEvent with that id.
+     * This method is used to run ExecutableEvent's custom triggers. If the <code>event</code> arg value is <code>&lt;all&gt;</code>, the trigger runs in all
+     * ExecutableEvents, otherwise only in the ExecutableEvent with that id. If the <code>event</code> arg value is empty, nothing runs.
      */
     private void runEETask(SCommandToExec sCommandToExec) {
         List<String> trigger = Arrays.asList(((String) sCommandToExec.getSettingValue("trigger")).split(","));
@@ -312,7 +323,7 @@ public class CustomTrigger extends SCommand implements PlayerSCommand, EntitySCo
         eInfo.setPlaceholders(otherArgs);
 
         String eventId = (String) sCommandToExec.getSettingValue("event");
-        if (!eventId.isEmpty() && !eventId.equalsIgnoreCase("<all>")) {
+        if (!eventId.equalsIgnoreCase("<all>")) {
             Optional<ExecutableEvent> event = ExecutableEventsManager.getInstance().getExecutableEvent(eventId);
             if (!event.isPresent()) return;
             List<SActivator> activators = event.get().getActivators().getActivators(eInfo.getOption(), trigger, new ArrayList<>());
