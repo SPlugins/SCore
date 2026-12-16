@@ -2,7 +2,7 @@ package com.ssomar.score.features.custom.commands.block;
 
 import com.ssomar.score.commands.runnable.ActionInfo;
 import com.ssomar.score.commands.runnable.CommandsExecutor;
-import com.ssomar.score.commands.runnable.block.BlockCommand;
+import com.ssomar.score.commands.runnable.SCommand;
 import com.ssomar.score.commands.runnable.block.BlockCommandManager;
 import com.ssomar.score.commands.runnable.block.BlockRunCommandsBuilder;
 import com.ssomar.score.editor.NewGUIManager;
@@ -113,7 +113,7 @@ public class BlockCommandsFeature extends CommandsAbstractFeature<List<String>, 
     @Override
     public List<Suggestion> getSuggestions() {
         SortedMap<String, Suggestion> map = new TreeMap<String, Suggestion>();
-        for (BlockCommand command : BlockCommandManager.getInstance().getCommands()) {
+        for (SCommand command : BlockCommandManager.getInstance().getCommands()) {
             Suggestion suggestion = new Suggestion("" + command.getTemplate(), command.getExtraColorNotNull() + "[" + command.getColorNotNull() + command.getNames().get(0) + command.getExtraColorNotNull() + "]", "&7ADD command: &e" + command.getNames().get(0), command.getWikiLink());
             map.put(command.getNames().get(0), suggestion);
         }
