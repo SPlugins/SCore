@@ -77,6 +77,7 @@ public class PlayerCommandManager extends CommandManager<SCommand> {
         commands.add(new SetPlayerTime());
         commands.add(new OpenWorkbench());
         commands.add(new OpenAnvil());
+        if (SCore.is1v20v5Plus() && SCore.isPaperOrFork()) commands.add(new OpenWorkstation());
         commands.add(new MinecartBoost());
         commands.add(new Steal());
         commands.add(new PickupMagnet());
