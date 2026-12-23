@@ -1,5 +1,6 @@
 package com.ssomar.score.features.custom.consumableFeatures;
 
+import com.ssomar.score.utils.compat.DataComponentSounds;
 import com.ssomar.score.SCore;
 import com.ssomar.score.config.GeneralConfig;
 import com.ssomar.score.features.*;
@@ -267,13 +268,13 @@ public class ConsumableFeatures extends FeatureWithHisOwnEditor<ConsumableFeatur
         try {
             if (!enable.getValue()) return;
             Consumable.Builder consumable = Consumable.consumable().animation(animation.getValue().orElse(ItemUseAnimation.EAT));
-            if (duringEatingSound.getValue().isPresent()) consumable.sound(duringEatingSound.getValue().get().key());
+            if (duringEatingSound.getValue().isPresent()) DataComponentSounds.set(Consumable.Builder.class, consumable, "sound", duringEatingSound.getValue().get());
             //else consumable.sound();
             consumable.hasConsumeParticles(consumeParticles.getValue());
             consumable.consumeSeconds(sound.getValue().get());
 
             if (teleportRandomly.getValue().isPresent() && teleportRandomly.getValue().get() > 0) consumable.addEffect(ConsumeEffect.teleportRandomlyEffect(Float.valueOf(teleportRandomly.getValue().get().toString())));
-            if (onConsumeSound.getValue().isPresent()) consumable.addEffect(ConsumeEffect.playSoundConsumeEffect(onConsumeSound.getValue().get().key()));
+            if (onConsumeSound.getValue().isPresent()) consumable.addEffect((ConsumeEffect) DataComponentSounds.playSoundConsumeEffect(ConsumeEffect.class, onConsumeSound.getValue().get()));
 
             if (clearAllEffects.getValue()) consumable.addEffect(ConsumeEffect.clearAllStatusEffects());
             if (!listPotionEffectsToApply.getEffects().isEmpty()) {
@@ -315,7 +316,7 @@ public class ConsumableFeatures extends FeatureWithHisOwnEditor<ConsumableFeatur
             animation.setValue(Optional.of(consumable.animation()));
             consumeParticles.setValue(consumable.hasConsumeParticles());
             sound.setValue(Optional.of(Math.round(consumable.consumeSeconds())));
-            duringEatingSound.setValue(Optional.of(Registry.SOUNDS.get(consumable.sound())));
+            duringEatingSound.setValue(Optional.of(Registry.SOUNDS.get(DataComponentSounds.get(Consumable.class, consumable, "sound"))));
 
             // ConsumeEffect properties are stored as interfaces that extend to ConsumeEffect
             for (ConsumeEffect consumeEffect : consumable.consumeEffects()) {
@@ -361,7 +362,7 @@ public class ConsumableFeatures extends FeatureWithHisOwnEditor<ConsumableFeatur
                 }
                 else if (consumeEffect instanceof ConsumeEffect.PlaySound) {
                     ConsumeEffect.PlaySound data = (ConsumeEffect.PlaySound) consumeEffect;
-                    onConsumeSound.setValue(Optional.ofNullable(Registry.SOUNDS.get(data.sound())));
+                    onConsumeSound.setValue(Optional.ofNullable(Registry.SOUNDS.get(DataComponentSounds.get(ConsumeEffect.PlaySound.class, data, "sound"))));
                 }
                 else if (consumeEffect instanceof ConsumeEffect.TeleportRandomly) {
                     ConsumeEffect.TeleportRandomly data = (ConsumeEffect.TeleportRandomly) consumeEffect;

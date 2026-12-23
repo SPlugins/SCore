@@ -1,5 +1,6 @@
 package com.ssomar.score.features.custom.kineticWeaponFeatures;
 
+import com.ssomar.score.utils.compat.DataComponentSounds;
 import com.ssomar.score.SCore;
 import com.ssomar.score.config.GeneralConfig;
 import com.ssomar.score.features.*;
@@ -209,9 +210,9 @@ public class KineticWeaponFeatures extends FeatureWithHisOwnEditor<KineticWeapon
                         .knockbackConditions(KineticWeapon.condition(knockbackMaxDurationTicks.getValue().get(), knockbackMinSpeed.getValue().get().floatValue(), knockbackMinRelativeSpeed.getValue().get().floatValue()))
                         .damageConditions(KineticWeapon.condition(damageMaxDurationTicks.getValue().get(), damageMinSpeed.getValue().get().floatValue(), damageMinRelativeSpeed.getValue().get().floatValue()));
                 if (enableSound.getValue() && sound.getValue().isPresent())
-                    builder.sound(sound.getValue().get().key());
+                    DataComponentSounds.set(KineticWeapon.Builder.class, builder, "sound", sound.getValue().get());
                 if (enableHitSound.getValue() && hitSound.getValue().isPresent())
-                    builder.hitSound(hitSound.getValue().get().key());
+                    DataComponentSounds.set(KineticWeapon.Builder.class, builder, "hitSound", hitSound.getValue().get());
                 item.setData(DataComponentTypes.KINETIC_WEAPON, builder);
             } catch (Exception e) {
                 Utils.sendConsoleMsg(SCore.plugin, "&cError while applying the kinetic weapon features on an item");
@@ -234,11 +235,11 @@ public class KineticWeaponFeatures extends FeatureWithHisOwnEditor<KineticWeapon
                 loadCondition(kineticWeapon.dismountConditions(), dismountMaxDurationTicks, dismountMinSpeed, dismountMinRelativeSpeed);
                 loadCondition(kineticWeapon.knockbackConditions(), knockbackMaxDurationTicks, knockbackMinSpeed, knockbackMinRelativeSpeed);
                 loadCondition(kineticWeapon.damageConditions(), damageMaxDurationTicks, damageMinSpeed, damageMinRelativeSpeed);
-                Key soundKey = kineticWeapon.sound();
+                Key soundKey = DataComponentSounds.get(KineticWeapon.class, kineticWeapon, "sound");
                 enableSound.setValue(soundKey != null);
                 Sound loadedSound = SoundUtils.getSoundFromKey(soundKey);
                 if (loadedSound != null) sound.setValue(Optional.of(loadedSound));
-                Key hitSoundKey = kineticWeapon.hitSound();
+                Key hitSoundKey = DataComponentSounds.get(KineticWeapon.class, kineticWeapon, "hitSound");
                 enableHitSound.setValue(hitSoundKey != null);
                 Sound loadedHitSound = SoundUtils.getSoundFromKey(hitSoundKey);
                 if (loadedHitSound != null) hitSound.setValue(Optional.of(loadedHitSound));
