@@ -1,5 +1,6 @@
 package com.ssomar.score.features.custom.piercingWeaponFeatures;
 
+import com.ssomar.score.utils.compat.DataComponentSounds;
 import com.ssomar.score.SCore;
 import com.ssomar.score.config.GeneralConfig;
 import com.ssomar.score.features.*;
@@ -148,9 +149,9 @@ public class PiercingWeaponFeatures extends FeatureWithHisOwnEditor<PiercingWeap
                         .dealsKnockback(dealsKnockback.getValue())
                         .dismounts(dismounts.getValue());
                 if (enableSound.getValue() && sound.getValue().isPresent())
-                    builder.sound(sound.getValue().get().key());
+                    DataComponentSounds.set(PiercingWeapon.Builder.class, builder, "sound", sound.getValue().get());
                 if (enableHitSound.getValue() && hitSound.getValue().isPresent())
-                    builder.hitSound(hitSound.getValue().get().key());
+                    DataComponentSounds.set(PiercingWeapon.Builder.class, builder, "hitSound", hitSound.getValue().get());
                 item.setData(DataComponentTypes.PIERCING_WEAPON, builder);
             } catch (Exception e) {
                 Utils.sendConsoleMsg(SCore.plugin, "&cError while applying the piercing weapon features on an item");
@@ -168,11 +169,11 @@ public class PiercingWeaponFeatures extends FeatureWithHisOwnEditor<PiercingWeap
                 enable.setValue(true);
                 dealsKnockback.setValue(piercingWeapon.dealsKnockback());
                 dismounts.setValue(piercingWeapon.dismounts());
-                Key soundKey = piercingWeapon.sound();
+                Key soundKey = DataComponentSounds.get(PiercingWeapon.class, piercingWeapon, "sound");
                 enableSound.setValue(soundKey != null);
                 Sound loadedSound = SoundUtils.getSoundFromKey(soundKey);
                 if (loadedSound != null) sound.setValue(Optional.of(loadedSound));
-                Key hitSoundKey = piercingWeapon.hitSound();
+                Key hitSoundKey = DataComponentSounds.get(PiercingWeapon.class, piercingWeapon, "hitSound");
                 enableHitSound.setValue(hitSoundKey != null);
                 Sound loadedHitSound = SoundUtils.getSoundFromKey(hitSoundKey);
                 if (loadedHitSound != null) hitSound.setValue(Optional.of(loadedHitSound));

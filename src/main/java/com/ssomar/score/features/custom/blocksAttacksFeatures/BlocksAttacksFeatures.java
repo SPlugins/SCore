@@ -1,5 +1,6 @@
 package com.ssomar.score.features.custom.blocksAttacksFeatures;
 
+import com.ssomar.score.utils.compat.DataComponentSounds;
 import com.ssomar.score.SCore;
 import com.ssomar.score.SsomarDev;
 import com.ssomar.score.config.GeneralConfig;
@@ -10,7 +11,6 @@ import com.ssomar.score.features.editor.GenericFeatureParentEditorManager;
 import com.ssomar.score.features.types.*;
 import com.ssomar.score.menu.GUI;
 import com.ssomar.score.splugin.SPlugin;
-import com.ssomar.score.utils.backward_compatibility.SoundUtils;
 import com.ssomar.score.utils.emums.ResetSetting;
 import com.ssomar.score.utils.logging.Utils;
 import com.ssomar.score.utils.strings.StringConverter;
@@ -152,11 +152,13 @@ public class BlocksAttacksFeatures extends FeatureWithHisOwnEditor<BlocksAttacks
                 SsomarDev.testMsg("blockattacks features applyOnItem2", false);
                 try {
                     BlocksAttacks.Builder builder = BlocksAttacks.blocksAttacks()
-                            .blockSound(blockSound.getValue().isPresent() ? blockSound.getValue().get().getKey() : null)
                             .blockDelaySeconds(blockDelay.getValue().get())
-                            .disableSound(disableSound.getValue().isPresent() ? disableSound.getValue().get().getKey() : null)
                             .disableCooldownScale(disableCooldownScale.getValue().get().floatValue())
                             .damageReductions(damageReductions.asList());
+                    if (disableSound.getValue().isPresent())
+                        DataComponentSounds.set(BlocksAttacks.Builder.class, builder, "disableSound", disableSound.getValue().get());
+                    if (blockSound.getValue().isPresent())
+                        DataComponentSounds.set(BlocksAttacks.Builder.class, builder, "blockSound", blockSound.getValue().get());
                     if (bypassedBy.getValue().isPresent()) {
                         try {
                             // New Paper API (1.21.5 recent builds+) uses RegistryKeySet
@@ -189,10 +191,10 @@ public class BlocksAttacksFeatures extends FeatureWithHisOwnEditor<BlocksAttacks
                 enable.setValue(true);
                 blockDelay.setValue(Optional.of((int) blocksAttacks.blockDelaySeconds()));
                 // blockSound() / disableSound() are nullable (e.g. custom blocks_attacks components without sounds)
-                net.kyori.adventure.key.Key blockSoundKey = blocksAttacks.blockSound();
-                blockSound.setValue(blockSoundKey == null ? Optional.empty() : Optional.ofNullable(SoundUtils.getSound(blockSoundKey.value())));
-                net.kyori.adventure.key.Key disableSoundKey = blocksAttacks.disableSound();
-                disableSound.setValue(disableSoundKey == null ? Optional.empty() : Optional.ofNullable(SoundUtils.getSound(disableSoundKey.value())));
+                net.kyori.adventure.key.Key blockSoundKey = DataComponentSounds.get(BlocksAttacks.class, blocksAttacks, "blockSound");
+                blockSound.setValue(blockSoundKey == null ? Optional.empty() : Optional.ofNullable(org.bukkit.Registry.SOUNDS.get(blockSoundKey)));
+                net.kyori.adventure.key.Key disableSoundKey = DataComponentSounds.get(BlocksAttacks.class, blocksAttacks, "disableSound");
+                disableSound.setValue(disableSoundKey == null ? Optional.empty() : Optional.ofNullable(org.bukkit.Registry.SOUNDS.get(disableSoundKey)));
                 disableCooldownScale.setValue(Optional.of((double) blocksAttacks.disableCooldownScale()));
                 damageReductions.setValues(blocksAttacks.damageReductions());
                 // bypassedBy() returns RegistryKeySet on new Paper, TagKey on old Paper (1.21.5 - 1.21.x).
