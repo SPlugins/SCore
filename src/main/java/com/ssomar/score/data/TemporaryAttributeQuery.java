@@ -43,6 +43,7 @@ public class TemporaryAttributeQuery {
                     ");";
 
     public static void createNewTable(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         Statement statement = null;
         try {
             statement = conn.createStatement();
@@ -76,6 +77,7 @@ public class TemporaryAttributeQuery {
                                        double amount,
                                        String entity_uuid,
                                        long expiry_time) {
+        if (conn == null) return; // no database (see Database#load)
         final String insertQuery = "INSERT INTO "+TABLE_ID+" ("
                 +COL_ATTRIBUTE_KEY+","
                 +COL_ATTRIBUTE_TYPE+","
@@ -108,6 +110,7 @@ public class TemporaryAttributeQuery {
      * @return ArrayList consisting of expired temporary attributes.
      */
     public static ArrayList<AddTemporaryAttributeObject> fetchExpiredTemporaryAttributes(Connection conn, String entityUUID) {
+        if (conn == null) return new ArrayList<>(); // no database (see Database#load)
         ArrayList<AddTemporaryAttributeObject> returnArray = new ArrayList<>();
 
         final long currentTime = System.currentTimeMillis();
@@ -147,6 +150,7 @@ public class TemporaryAttributeQuery {
      * @param entityUUID
      */
     public static void deleteExpiredTemporaryAttributes(Connection conn, String entityUUID) {
+        if (conn == null) return; // no database (see Database#load)
         final long currentTime = System.currentTimeMillis();
         final String deleteQuery = "DELETE FROM "+TABLE_ID+" WHERE "+COL_ENTITY_UUID+"=? AND "+COL_EXPIRY_TIME+"<?;";
 
@@ -169,6 +173,7 @@ public class TemporaryAttributeQuery {
      * @param key_attr
      */
     public static void removeFromRecords(Connection conn, String key_attr) {
+        if (conn == null) return; // no database (see Database#load)
         final String deleteQuery = "DELETE FROM "+TABLE_ID+" WHERE "+COL_ATTRIBUTE_KEY+"=?;";
         PreparedStatement stmt = null;
         try {

@@ -27,6 +27,7 @@ public class PlayerCommandsQuery {
 
 
     public static void createNewTable(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("PlayerCommandsQuery createNewTable");
         Statement stmt = null;
         try {
@@ -49,6 +50,7 @@ public class PlayerCommandsQuery {
 
 
     public static void insertCommand(Connection conn, List<PlayerRunCommand> commands, boolean async) {
+        if (conn == null) return; // no database (see Database#load)
         if (async) {
             Runnable runnable = new Runnable() {
                 @Override
@@ -63,6 +65,7 @@ public class PlayerCommandsQuery {
 
 
     public static void insertCommand(Connection conn, List<PlayerRunCommand> commands) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("PlayerCommandsQuery insertCommand");
 
         String sql = "INSERT INTO " + TABLE_COMMANDS_PLAYER + " (" + COL_UUID_LAUNCHER + "," + COL_UUID_RECEIVER + "," + COL_BRUT_COMMAND + "," + COL_RUN_TIME + "," + COL_ACTION_INFO + ") VALUES(?,?,?,?,?)";
@@ -111,6 +114,7 @@ public class PlayerCommandsQuery {
 
 
     public static void deleteCommandsForPlayer(Connection conn, UUID uuid) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("PlayerCommandsQuery deleteCommandsForPlayer");
 
         String sql = "DELETE FROM " + TABLE_COMMANDS_PLAYER + " where " + COL_UUID_RECEIVER + "=?";
@@ -135,6 +139,7 @@ public class PlayerCommandsQuery {
     }
 
     public static void deleteCommands(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("PlayerCommandsQuery deleteCommands");
 
         String sql = "DELETE FROM " + TABLE_COMMANDS_PLAYER;
@@ -158,6 +163,7 @@ public class PlayerCommandsQuery {
     }
 
     /* public static List<PlayerRunCommand> selectCommandsForPlayer(Connection conn, UUID uuid) {
+        if (conn == null) return new ArrayList<>(); // no database (see Database#load)
         String sql = "SELECT " + COL_BRUT_COMMAND + "," + COL_RUN_TIME + "," + COL_ACTION_INFO + " FROM " + TABLE_COMMANDS_PLAYER + " where " + COL_UUID_RECEIVER + "=? ORDER BY " + COL_RUN_TIME;
 
         List<PlayerRunCommand> list = new ArrayList<>();
@@ -211,6 +217,7 @@ public class PlayerCommandsQuery {
     }*/
 
     public static Map<UUID, List<PlayerRunCommand>> loadSavedCommands(Connection conn) {
+        if (conn == null) return new HashMap<>(); // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("PlayerCommandsQuery loadSavedCommands");
         String sql = "SELECT " + COL_BRUT_COMMAND + "," + COL_RUN_TIME + "," + COL_ACTION_INFO + "," + COL_UUID_RECEIVER + " FROM " + TABLE_COMMANDS_PLAYER + " ORDER BY " + COL_RUN_TIME;
 

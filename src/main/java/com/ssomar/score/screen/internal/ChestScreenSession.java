@@ -38,7 +38,8 @@ public final class ChestScreenSession extends AbstractScreenSession {
     protected void dispose(CloseReason reason) {
         if (reason == CloseReason.PLAYER || reason == CloseReason.QUIT) return; // already closed by the client
         closingByCode = true;
-        if (com.ssomar.score.utils.backward_compatibility.SnapshotUtils.getHolderNoSnapshot(player.getOpenInventory().getTopInventory()) == gui)
+        org.bukkit.inventory.Inventory top = com.ssomar.score.utils.backward_compatibility.InventoryViewUtils.getTopInventory(player);
+        if (top != null && com.ssomar.score.utils.backward_compatibility.SnapshotUtils.getHolderNoSnapshot(top) == gui)
             player.closeInventory();
     }
 }

@@ -1,9 +1,11 @@
 package com.ssomar.score.usedapi;
 
 import me.angeschossen.lands.api.LandsIntegration;
-import me.angeschossen.lands.api.flags.Flags;
+import me.angeschossen.lands.api.flags.type.Flags;
+
 import me.angeschossen.lands.api.land.Area;
 import me.angeschossen.lands.api.land.LandWorld;
+import me.angeschossen.lands.api.player.LandPlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -38,13 +40,10 @@ public class LandsIntegrationAPI {
         Player player = Bukkit.getPlayer(pUUID);
         if (player == null) return true;
 
-        LandWorld world = landsIntegration.getWorld(location.getWorld());
-        if (world != null) { // Lands is enabled in this world
-            if (world.hasFlag(player, location, Material.STONE, Flags.BLOCK_BREAK, false)) {
-                return true;
-            } else {
-               return false;
-            }
+        LandWorld landWorld = landsIntegration.getWorld(location.getWorld());
+        LandPlayer landPlayer = landsIntegration.getLandPlayer(player.getUniqueId());
+        if (landWorld != null && landPlayer != null) { // Lands is enabled in this world
+            return landWorld.hasRoleFlag(landPlayer, location, Flags.BLOCK_BREAK, Material.STONE, false);
         }
         return true;
 

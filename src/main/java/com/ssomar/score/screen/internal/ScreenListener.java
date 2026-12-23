@@ -25,11 +25,12 @@ public final class ScreenListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onClick(InventoryClickEvent e) {
-        ChestScreenGui gui = gui(e.getView().getTopInventory());
+        // e.getInventory() is the top inventory: InventoryView is a class before 1.21 (see InventoryViewUtils)
+        ChestScreenGui gui = gui(e.getInventory());
         if (gui == null) return;
         e.setCancelled(true);
         if (!(e.getWhoClicked() instanceof Player)) return;
-        if (e.getClickedInventory() == null || e.getClickedInventory() != e.getView().getTopInventory()) return;
+        if (e.getClickedInventory() == null || e.getClickedInventory() != e.getInventory()) return;
         String widget = gui.widgetAt(e.getSlot());
         if (widget == null) return;
         ChestScreenSession s = gui.getSession();
@@ -39,7 +40,7 @@ public final class ScreenListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onDrag(InventoryDragEvent e) {
-        if (gui(e.getView().getTopInventory()) != null) e.setCancelled(true);
+        if (gui(e.getInventory()) != null) e.setCancelled(true);
     }
 
     @EventHandler

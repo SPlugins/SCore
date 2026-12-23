@@ -9,6 +9,8 @@ public class ActionInfoSerializer {
      * Write the object to a Base64 string.
      */
     public static String toString(Serializable o) throws IOException {;
+        /* ActionInfo itself cannot be serialized safely, see SavedActionInfo */
+        if (o instanceof ActionInfo) o = new SavedActionInfo((ActionInfo) o);
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         ObjectOutputStream oos = new ObjectOutputStream(baos);
         oos.writeObject(o);
@@ -25,7 +27,8 @@ public class ActionInfoSerializer {
                 new ByteArrayInputStream(data));
         Object o = ois.readObject();
         ois.close();
-        return o;
+        /* Rows written by the previous versions hold the ActionInfo itself */
+        return o instanceof SavedActionInfo ? ((SavedActionInfo) o).toActionInfo() : o;
     }
 
 }

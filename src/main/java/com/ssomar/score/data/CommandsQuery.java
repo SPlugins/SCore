@@ -20,6 +20,7 @@ public class CommandsQuery {
 
 
     public static void createNewTable(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("CommandsQuery createNewTable");
         Statement stmt = null;
         try {
@@ -42,6 +43,7 @@ public class CommandsQuery {
 
 
     public static void insertCommand(Connection conn, Player p, String command) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("CommandsQuery insertCommand");
 
         String sql = "INSERT INTO " + TABLE_COMMANDS + " (" + COL_PLAYER + "," + COL_COMMAND + ") VALUES(?,?)";
@@ -68,6 +70,7 @@ public class CommandsQuery {
 
 
     public static void deleteCommandsForPlayer(Connection conn, Player player) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("CommandsQuery deleteCommandsForPlayer");
 
         String sql = "DELETE FROM " + TABLE_COMMANDS + " where " + COL_PLAYER + "=?";
@@ -92,6 +95,7 @@ public class CommandsQuery {
     }
 
     public static List<String> selectCommandsForPlayer(Connection conn, Player player) {
+        if (conn == null) return new ArrayList<>(); // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("CommandsQuery selectCommandsForPlayer");
         String sql = "SELECT " + COL_COMMAND + " FROM " + TABLE_COMMANDS + " where " + COL_PLAYER + "=?";
 

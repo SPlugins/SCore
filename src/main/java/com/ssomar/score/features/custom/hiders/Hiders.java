@@ -25,7 +25,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public class Hiders extends FeatureWithHisOwnEditor<Hiders, Hiders, GenericFeatureParentEditor, GenericFeatureParentEditorManager> implements FeatureForItem {
+public class Hiders extends FeatureWithHisOwnEditor<Hiders, Hiders, GenericFeatureParentEditor, GenericFeatureParentEditorManager> implements FeatureForItem, com.ssomar.score.features.FeatureForItemNewPaperComponents {
 
     private BooleanFeature hideEnchantments;
     private BooleanFeature hideUnbreakable;
@@ -38,6 +38,8 @@ public class Hiders extends FeatureWithHisOwnEditor<Hiders, Hiders, GenericFeatu
     private BooleanFeature hidePlacedOn;
     private BooleanFeature hideAdditionalTooltip;
     private BooleanFeature hideTooltip;
+    /* 26.4+: the client wraps long tooltip lines; true writes split_lines: false in the item's tooltip_display (opt-in) */
+    private BooleanFeature keepLongLoreLines;
 
     public Hiders(FeatureParentInterface parent) {
         super(parent, FeatureSettingsSCore.hiders);
@@ -57,6 +59,7 @@ public class Hiders extends FeatureWithHisOwnEditor<Hiders, Hiders, GenericFeatu
         this.hidePlacedOn = new BooleanFeature(getParent(),  false, FeatureSettingsSCore.hidePlacedOn);
         this.hideAdditionalTooltip = new BooleanFeature(getParent(),  false, FeatureSettingsSCore.hideAdditionalTooltip);
         this.hideTooltip = new BooleanFeature(getParent(),  false, FeatureSettingsSCore.hideTooltip);
+        this.keepLongLoreLines = new BooleanFeature(getParent(),  false, FeatureSettingsSCore.keepLongLoreLines);
     }
 
     @Override
@@ -81,6 +84,7 @@ public class Hiders extends FeatureWithHisOwnEditor<Hiders, Hiders, GenericFeatu
                 hideTooltip.load(plugin, section, isPremiumLoading);
             }
             else hidePotionEffects.load(plugin, section, isPremiumLoading);
+            if(SCore.is26v4Plus()) keepLongLoreLines.load(plugin, section, isPremiumLoading);
         }
 
         return error;
@@ -104,6 +108,7 @@ public class Hiders extends FeatureWithHisOwnEditor<Hiders, Hiders, GenericFeatu
             hideAdditionalTooltip.save(section);
             hideTooltip.save(section);}
         else hidePotionEffects.save(section);
+        if(SCore.is26v4Plus()) keepLongLoreLines.save(section);
         if(isSavingOnlyIfDiffDefault() && section.getKeys(false).isEmpty()){
             config.set(getName(), null);
             return;
@@ -215,6 +220,7 @@ public class Hiders extends FeatureWithHisOwnEditor<Hiders, Hiders, GenericFeatu
         dropFeatures.hidePlacedOn = hidePlacedOn.clone(dropFeatures);
         dropFeatures.hideAdditionalTooltip = hideAdditionalTooltip.clone(dropFeatures);
         dropFeatures.hideTooltip = hideTooltip.clone(dropFeatures);
+        dropFeatures.keepLongLoreLines = keepLongLoreLines.clone(dropFeatures);
         return dropFeatures;
     }
 
@@ -236,6 +242,7 @@ public class Hiders extends FeatureWithHisOwnEditor<Hiders, Hiders, GenericFeatu
             features.add(hideAdditionalTooltip);
         }
         else features.add(hidePotionEffects);
+        if(SCore.is26v4Plus()) features.add(keepLongLoreLines);
         return features;
     }
 
@@ -274,6 +281,7 @@ public class Hiders extends FeatureWithHisOwnEditor<Hiders, Hiders, GenericFeatu
                     hiders.setHideTooltip(hideTooltip);
                 }
                 else hiders.setHidePotionEffects(hidePotionEffects);
+                if(SCore.is26v4Plus()) hiders.setKeepLongLoreLines(keepLongLoreLines);
                 break;
             }
         }
@@ -353,6 +361,24 @@ public class Hiders extends FeatureWithHisOwnEditor<Hiders, Hiders, GenericFeatu
         if(SCore.is1v20v5Plus() && meta.isHideTooltip())
             getHideTooltip().setValue(true);
 
+    }
+
+    /* 26.4+ only: split_lines of the tooltip_display data component. The Paper logic lives in HidersPaper so this class
+     * still loads on servers without the data-component API (1.8.8 etc.) - don't reference io.papermc classes here. */
+    @Override
+    public void applyOnItem(@NotNull FeatureForItemArgs args) {
+        if (!SCore.is26v4Plus() || !SCore.isPaperOrFork()) return;
+        org.bukkit.inventory.ItemStack item = args.getItem();
+        if (item == null) return;
+        HidersPaper.applyKeepLongLoreLines(item, keepLongLoreLines.getValue());
+    }
+
+    @Override
+    public void loadFromItem(@NotNull FeatureForItemArgs args) {
+        if (!SCore.is26v4Plus() || !SCore.isPaperOrFork()) return;
+        org.bukkit.inventory.ItemStack item = args.getItem();
+        if (item == null) return;
+        if (HidersPaper.isKeepingLongLoreLines(item)) keepLongLoreLines.setValue(true);
     }
 
     @Override

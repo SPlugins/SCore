@@ -21,6 +21,7 @@ public class SecurityOPQuery {
 
 
     public static void createNewTable(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("SecurityOPQuery createNewTable");
         Statement stmt = null;
         try {
@@ -42,6 +43,7 @@ public class SecurityOPQuery {
     }
 
     public static boolean insertPlayerOP(Connection conn, List<Player> players) {
+        if (conn == null) return false; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("SecurityOPQuery insertPlayerOP");
         String sql = "INSERT INTO " + TABLE_SECURITYOP + " (" + COL_PLAYER + ") VALUES(?)";
 
@@ -77,6 +79,7 @@ public class SecurityOPQuery {
 
 
     public static void deletePlayerOP(Connection conn, Player p, boolean async) {
+        if (conn == null) return; // no database (see Database#load)
 
         if (async) {
             Runnable runnable = new Runnable() {
@@ -90,6 +93,7 @@ public class SecurityOPQuery {
     }
 
     public static void deletePlayerOP(Connection conn, Player p) {
+        if (conn == null) return; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("SecurityOPQuery deletePlayerOP");
         String sql = "DELETE FROM " + TABLE_SECURITYOP + " where " + COL_PLAYER + "=?";
 
@@ -114,6 +118,7 @@ public class SecurityOPQuery {
 
 
     public static boolean selectIfSecurityOPcontains(Connection conn, Player p) {
+        if (conn == null) return false; // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("SecurityOPQuery selectIfSecurityOPcontains");
         String sql = "SELECT " + COL_PLAYER + " FROM " + TABLE_SECURITYOP + " where " + COL_PLAYER + "=?";
 
@@ -149,6 +154,7 @@ public class SecurityOPQuery {
     }
 
     public static List<UUID> loadUsersOp(Connection conn) {
+        if (conn == null) return new ArrayList<>(); // no database (see Database#load)
         if (Database.DEBUG) Utils.sendConsoleMsg("SecurityOPQuery loadUsersOp");
         String sql = "SELECT * FROM " + TABLE_SECURITYOP;
 

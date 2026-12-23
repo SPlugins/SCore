@@ -30,6 +30,7 @@ public class AbsorptionQuery {
                     ");";
 
     public static void createNewTable(Connection conn) {
+        if (conn == null) return; // no database (see Database#load)
         Statement statement = null;
         try {
             statement = conn.createStatement();
@@ -57,6 +58,7 @@ public class AbsorptionQuery {
      * @param expiry_time the unix time of when it will expire
      */
     public static void insertToRecords(Connection conn, UUID absorptionUUID, UUID playerUUID, double absorption_amount, long expiry_time) {
+        if (conn == null) return; // no database (see Database#load)
         // this testmsg call exists because as of this writing, I'm checking why are there no inserts
         SsomarDev.testMsg(ChatColor.GOLD+"[#s0017] AbsorptionQuery.insertToRecords() is triggered", true);
         final String insertQuery = "INSERT INTO "+TABLE_ID+" ("
@@ -95,6 +97,7 @@ public class AbsorptionQuery {
      * @return ArrayList of AbsorptionObject
      */
     public static ArrayList<AbsorptionObject> getAbsorptionsToRemove(Connection conn, String playerUUID) {
+        if (conn == null) return new ArrayList<>(); // no database (see Database#load)
         // the reason this testmsg is here is for as of this writing, I am checking why are records not getting deleted after a while in the db browser assuming the player is online during the deletion
         SsomarDev.testMsg(ChatColor.GOLD+"[#s0018] &a &6 AbsorptionQuery.getAbsorptionsToRemove() is triggered", true);
         ArrayList<AbsorptionObject> returnArray = new ArrayList<>();
@@ -143,6 +146,7 @@ public class AbsorptionQuery {
      * @return ArrayList of AbsorptionObject
      */
     public static void deleteAbsorptions(Connection conn, String playerUUID) {
+        if (conn == null) return; // no database (see Database#load)
         // the reason this testmsg is here is for as of this writing, I am checking why are records not getting deleted after a while in the db browser assuming the player is online during the deletion
         SsomarDev.testMsg(ChatColor.GOLD+"[#s0018] &a &6 AbsorptionQuery.deleteAbsorptions() is triggered", true);
 
@@ -177,6 +181,7 @@ public class AbsorptionQuery {
      * @param absorptionUUID the UUID of the absorption to delete
      */
     public static void deleteAbsorption(Connection conn, String absorptionUUID) {
+        if (conn == null) return; // no database (see Database#load)
         final String deleteQuery = "DELETE FROM "+TABLE_ID+" WHERE "+COL_ABSORPTION_UUID+"=?;";
         PreparedStatement stmt = null;
         try {
