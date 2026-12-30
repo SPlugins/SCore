@@ -76,6 +76,9 @@ public final class DisplayScreenSession extends AbstractScreenSession {
     private boolean handHidden;
     private static boolean imageWarned;
 
+    /** Folia and its forks only: SCore.isFolia() is true on every Paper 1.20+ */
+    private static final boolean REGIONIZED = SCore.hasClass("io.papermc.paper.threadedregions.RegionizedServer");
+
     private static final class Parts {
         ScreenWidget widget;
         boolean hovered;
@@ -128,7 +131,11 @@ public final class DisplayScreenSession extends AbstractScreenSession {
             eye.setYaw(anchorYaw);
             eye.setPitch(anchorPitch);
             Location boxAt = eye.clone().subtract(0, 1.5, 0);
-            if (box.getLocation().distanceSquared(boxAt) > 0.01) box.teleport(boxAt);
+            if (box.getLocation().distanceSquared(boxAt) > 0.01) {
+                // Folia refuses Entity#teleport: no screen could open there
+                if (REGIONIZED) box.teleportAsync(boxAt);
+                else box.teleport(boxAt);
+            }
             if (pinned) {
                 dist = PINNED_DISTANCE;
                 unit = PINNED_DISTANCE;
