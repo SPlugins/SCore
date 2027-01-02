@@ -147,8 +147,8 @@ public class VariableRealList extends VariableReal<List<String>> implements Seri
         }
 
         String varName = getConfig().getVariableName().getValue().get();
-        if (s.contains("%var_" + varName + "_")) {
-            Matcher m = Pattern.compile("%var_" + Pattern.quote(varName) + "_(\\d+)%").matcher(s);
+        if (s.contains("%var_" + varName + "_idx_")) {
+            Matcher m = Pattern.compile("%var_" + Pattern.quote(varName) + "_idx_(\\d+)%").matcher(s);
             StringBuffer sb = new StringBuffer();
             while (m.find()) {
                 int idx = Integer.parseInt(m.group(1));
