@@ -211,6 +211,11 @@ public class Variable extends SObjectWithFileEditable<Variable, SProjectileEdito
                         } else result = playerValues.toString();
                     } else result = playerValues.get(0);
                 }
+                // List read with an index found nothing (index out of range, or no value stored yet):
+                // return "" so the default value below isn't used
+                else if (indexOpt.isPresent() && type.getValue().get().equals(VariableType.LIST)) {
+                    result = "";
+                }
             }
         } else {
             List<String> globalValues;
@@ -221,9 +226,14 @@ public class Variable extends SObjectWithFileEditable<Variable, SProjectileEdito
                     } else result = globalValues.toString();
                 } else result = globalValues.get(0);
             }
+            // List read with an index found nothing (index out of range, or no value stored yet):
+            // return "" so the default value below isn't used
+            else if (indexOpt.isPresent() && type.getValue().get().equals(VariableType.LIST)) {
+                result = "";
+            }
         }
         if (result == null) {
-            result = "";
+            result = defaultValue.getValue().isPresent() ? defaultValue.getValue().get() : "";
         }
         if (parsePlaceholders.getValue() && SCore.hasPlaceholderAPI) {
             Player onlinePlayer = (optPlayer.isPresent() && optPlayer.get().getPlayer() != null) ? optPlayer.get().getPlayer() : null;
