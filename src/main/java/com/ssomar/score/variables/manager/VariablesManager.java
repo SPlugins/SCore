@@ -125,6 +125,9 @@ public class VariablesManager extends SObjectWithFileManager<Variable> {
 
         if (variableID == null) return Optional.of("Variable not found");
 
+
+        // Strip the variable ID: what remains (e.g. "_3", "_idx_3_int", "") is the suffix
+        // the branches below parse for index, contains value or _int
         check = check.substring(variableID.length());
 
         Optional<Variable> var = VariablesManager.getInstance().getVariable(variableID);
@@ -138,8 +141,9 @@ public class VariablesManager extends SObjectWithFileManager<Variable> {
             // There still be placeholder value inside we will replace it later ex : %score_variables-contains_test%around_target_uuid%%
             if(value.isEmpty()) return Optional.empty();
             return Optional.of(var.get().containsValue(Optional.ofNullable(player.getPlayer()), value) + "");
-        } else if (variablesSize) {
 
+        // score_variables-size_<variable-name>[_<index>]
+        } else if (variablesSize) {
             Optional<Integer> indexOpt = Optional.empty();
             if (check.startsWith("_")) {
                 check = check.substring(1);
@@ -163,7 +167,9 @@ public class VariablesManager extends SObjectWithFileManager<Variable> {
 
             Optional<Integer> indexOpt = Optional.empty();
             if (check.startsWith("_")) {
-                check = check.substring(1);
+                // Some servers are probably using the non-idx format, so for now, we support both.
+                // Has potential to be deprecated in the future, but for now, we support both.
+                check = check.substring(check.startsWith("_idx_") ? 5 : 1);
                 if (!check.isEmpty()) {
                     try {
                         indexOpt = Optional.of(Integer.parseInt(check));

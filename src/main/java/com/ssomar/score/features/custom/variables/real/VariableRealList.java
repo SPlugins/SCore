@@ -17,6 +17,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.Serializable;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class VariableRealList extends VariableReal<List<String>> implements Serializable {
 
@@ -142,6 +144,20 @@ public class VariableRealList extends VariableReal<List<String>> implements Seri
         toReplace = "%var_" + getConfig().getVariableName().getValue().get() + "_size%";
         if (s.contains(toReplace)) {
             s = s.replace(toReplace, optTag + getValue().size() +  (isRefreshable ? getPlaceholderTag(toReplace) : "") +optTag);
+        }
+
+        String varName = getConfig().getVariableName().getValue().get();
+        if (s.contains("%var_" + varName + "_idx_")) {
+            Matcher m = Pattern.compile("%var_" + Pattern.quote(varName) + "_idx_(\\d+)%").matcher(s);
+            StringBuffer sb = new StringBuffer();
+            while (m.find()) {
+                int idx = Integer.parseInt(m.group(1));
+                List<String> list = getValue();
+                String val = idx < list.size() ? list.get(idx) : "";
+                m.appendReplacement(sb, Matcher.quoteReplacement(optTag + val + optTag));
+            }
+            m.appendTail(sb);
+            s = sb.toString();
         }
 
         return s;
