@@ -167,6 +167,8 @@ public class VariablesManager extends SObjectWithFileManager<Variable> {
 
             Optional<Integer> indexOpt = Optional.empty();
             if (check.startsWith("_")) {
+                // Some servers are probably using the non-idx format, so for now, we support both.
+                // Has potential to be deprecated in the future, but for now, we support both.
                 check = check.substring(check.startsWith("_idx_") ? 5 : 1);
                 if (!check.isEmpty()) {
                     try {
