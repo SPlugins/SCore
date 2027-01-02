@@ -223,7 +223,7 @@ public class Variable extends SObjectWithFileEditable<Variable, SProjectileEdito
             }
         }
         if (result == null) {
-            result = defaultValue.getValue().isPresent() ? defaultValue.getValue().get() : "";
+            result = "";
         }
         if (parsePlaceholders.getValue() && SCore.hasPlaceholderAPI) {
             Player onlinePlayer = (optPlayer.isPresent() && optPlayer.get().getPlayer() != null) ? optPlayer.get().getPlayer() : null;
